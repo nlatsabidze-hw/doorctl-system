@@ -5,7 +5,7 @@ A full-stack IoT system for controlling warehouse loading-dock doors remotely, f
 Built and deployed as a working pilot on a live loading dock, with an architecture that scales to multiple doors.
 
 **🔗 Live demo (fully interactive, simulated data):** https://doorctl-demo.netlify.app
-**🔧 Full hardware build, wiring diagrams & photos:** _Hackster.io write-up — link coming soon_
+**🔧 Full hardware build, wiring diagrams & photos: [Hackster.io write-up](https://www.hackster.io/lnodari97/doorctl-secure-warehouse-door-control-with-esp32-0e208b)
 
 > The live demo runs entirely in the browser with mock data — doors animate but control no real hardware. Sign in with `admin / demo123` (or `operator` / `viewer`, same password) to explore each role.
 
