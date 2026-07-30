@@ -141,7 +141,7 @@ doorctl-system/
 | 33   | Remote CLOSE |
 | 14   | Remote STOP |
 
-Full wiring diagrams, schematics, and build photos will be published in the Hackster.io write-up.
+Full wiring diagrams, schematics, and build photos are available in the Hackster.io write-up.
 
 ---
 
