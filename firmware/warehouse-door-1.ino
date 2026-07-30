@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════
-// WAREHOUSE DOOR CONTROL v1.9
+// WAREHOUSE DOOR CONTROL v2.2
 // ESP32 + Blynk + Active HIGH Relay + OTA + NTP + HTTP Log
 //
 // Virtual Pins:
@@ -20,6 +20,47 @@
 //   33 = YK04 D1 → Remote CLOSE
 //   14 = YK04 D2 → Remote STOP
 //
+// CHANGES v2.2 (remote schedule survives reboot):
+//   - Bug: the remote schedule (V7-V11: start/end time + days) lived only in
+//     RAM. On power loss the variables reset to their hardcoded defaults
+//     (8-18, Mon-Fri), so a power-cycle silently discarded any schedule set
+//     from the PWA and remote access reverted to the default window.
+//   - Fix: BLYNK_CONNECTED() now calls Blynk.syncVirtual(V7..V11), which
+//     re-pulls the last schedule values stored in the Blynk cloud after every
+//     reconnect/reboot. No NVS/flash needed: isRemoteAllowed() already
+//     requires NTP time (getTime()), so the remote schedule can only apply
+//     while online anyway - and once online, Blynk reconnects too. The brief
+//     boot window before Blynk connects is harmless because NTP is also not
+//     yet available then, so remote is blocked regardless of schedule.
+//
+// CHANGES v2.1 (physical STOP inverted to fail-safe):
+//   - Physical STOP (GPIO25) logic inverted. OLD: door stopped when the loop
+//     was CLOSED (GND connected to pin -> LOW). NEW: door runs while the loop
+//     is CLOSED (LOW) and STOPS while the loop is OPEN (HIGH via INPUT_PULLUP).
+//   - Now level-based instead of edge-based: while the loop stays open the
+//     relays are held OFF each loop, so a cut/loose STOP wire keeps the door
+//     stopped rather than silently allowing movement (true fail-safe).
+//   - Side effect (intended): STOP now also acts during OPEN (the old
+//     "!isOpening" guard is gone), and while the loop is open any App/remote
+//     OPEN/CLOSE is cancelled within the same loop. pinMode stays INPUT_PULLUP.
+//   - Remote channels (GPIO32/33/14) unchanged from v2.0.
+//
+// CHANGES v2.0 (remote receiver false-trigger fix):
+//   - Root cause: RX480E is active-HIGH (idle LOW, press HIGH), but the
+//     remote pins were configured INPUT_PULLUP with HIGH baselines and
+//     falling-edge trigger logic (LOW && last==HIGH). At power-up the pins
+//     read their real idle LOW against the stale HIGH baseline, producing a
+//     phantom falling edge on all three remote channels — the door opened
+//     by itself ~3-4s after boot. During normal use the remote only acted
+//     on button RELEASE (the HIGH->LOW falling edge), not on press.
+//   - Fix (remote channels only): INPUT_PULLUP -> INPUT_PULLDOWN, baselines
+//     seeded from the real pin level in setup() instead of hardcoded HIGH,
+//     and trigger logic changed to rising edge (HIGH && last==LOW) so the
+//     remote acts on PRESS. Boot baseline now matches reality -> no phantom
+//     edge -> no self-open on power-up.
+//   - Physical STOP (GPIO25) is a separate NC PULLUP button and was NOT
+//     touched — its wiring and logic are unrelated to the RX480E channels.
+//
 // CHANGES v1.9:
 //   - Removed delay(100) from logToSupabase() and logConnection()
 //     (blocked loop() after each HTTP send, undermining the v1.8
@@ -28,14 +69,14 @@
 //     and logConnection() — prevents door log and connection log
 //     from colliding on the same HTTP connection (which caused -1
 //     errors on rapid button presses or simultaneous Blynk events)
-//   - Removed hardcoded username from BLYNK_WRITE(V1/V2/V3) logging.
+//   - Removed hardcoded "nodari" logging from BLYNK_WRITE(V1/V2/V3).
 //     Blynk cannot tell the firmware which PWA/app user sent the
-//     command, so every door action was logged under a single fixed
-//     username regardless of who actually pressed the button. The
-//     PWA now logs door actions directly to Supabase with the real
-//     logged-in username in parallel with the Blynk call. Door
-//     control itself (doOpen/doClose/stopAll) is unaffected — only
-//     the inaccurate log entry was removed.
+//     command, so it was always logged as "nodari" regardless of
+//     who actually pressed the button. The PWA now logs door
+//     actions directly to Supabase with the real logged-in
+//     username in parallel with the Blynk call. Door control
+//     itself (doOpen/doClose/stopAll) is unaffected — only the
+//     inaccurate log entry was removed.
 //
 // KNOWN LIMITATION:
 //   loop() blocks during Supabase HTTP calls (300-800ms). If a Remote
@@ -125,9 +166,12 @@ void queueLog(String username, String action) {
   pendingLogUser = username;
   pendingLogAction = action;
 }
-bool lastRemoteOpen   = HIGH;
-bool lastRemoteClose  = HIGH;
-bool lastRemoteStop   = HIGH;
+// RX480E remote receiver is active-HIGH (idle LOW, press HIGH). Baselines
+// are seeded from the real pin level in setup() after pinMode - these
+// initial values are just placeholders and are overwritten before loop().
+bool lastRemoteOpen   = LOW;
+bool lastRemoteClose  = LOW;
+bool lastRemoteStop   = LOW;
 
 // Remote Schedule
 int remoteStartH = 8,  remoteStartM = 0;
@@ -252,16 +296,24 @@ bool doClose(String source) {
 // ═══════════════════════════════════════════
 void setup() {
   Serial.begin(115200);
-  Serial.println("=== Warehouse Door Control v1.8 ===");
+  Serial.println("=== Warehouse Door Control v2.2 ===");
 
   // First command - turn off relays
   pinMode(RELAY_OPEN,  OUTPUT); digitalWrite(RELAY_OPEN,  RELAY_OFF);
   pinMode(RELAY_CLOSE, OUTPUT); digitalWrite(RELAY_CLOSE, RELAY_OFF);
 
-  pinMode(STOP_PHYSICAL, INPUT_PULLUP);
-  pinMode(REMOTE_OPEN,   INPUT_PULLUP);
-  pinMode(REMOTE_CLOSE,  INPUT_PULLUP);
-  pinMode(REMOTE_STOP,   INPUT_PULLUP);
+  pinMode(STOP_PHYSICAL, INPUT_PULLUP);   // fail-safe STOP: GND-closed = LOW = run, open = HIGH = STOP
+  pinMode(REMOTE_OPEN,   INPUT_PULLDOWN); // RX480E active-HIGH: idle LOW, press HIGH
+  pinMode(REMOTE_CLOSE,  INPUT_PULLDOWN);
+  pinMode(REMOTE_STOP,   INPUT_PULLDOWN);
+
+  // Seed remote baselines from the actual idle level (RX480E idles LOW).
+  // Without this, the first loop() compares the real LOW against a stale
+  // HIGH baseline and detects a phantom edge on every remote channel,
+  // opening the door on power-up. Seeding = "measure, don't assume".
+  lastRemoteOpen  = digitalRead(REMOTE_OPEN);
+  lastRemoteClose = digitalRead(REMOTE_CLOSE);
+  lastRemoteStop  = digitalRead(REMOTE_STOP);
 
   setupWiFi();
   Blynk.config(BLYNK_AUTH_TOKEN);
@@ -330,21 +382,28 @@ void loop() {
     Serial.println("CLOSE complete!");
   }
 
-  // Physical STOP button
+  // Physical STOP button - fail-safe / normally-closed to GND
+  // Normal operation: STOP_PHYSICAL is tied to GND -> reads LOW -> door works.
+  // Loop opened (button pressed OR wire cut/disconnected): INPUT_PULLUP pulls
+  // the pin HIGH -> STOP. Level-based on purpose: while the loop stays open the
+  // relays are held OFF, so a broken/loose wire keeps the door stopped instead
+  // of silently allowing movement. This is the inverse of the old logic, which
+  // only stopped the moment the loop was CLOSED.
   bool physStop = digitalRead(STOP_PHYSICAL);
-  if (physStop == LOW && lastPhysicalStop == HIGH) {
-    if (!isOpening) {
-      stopAll("Physical");
+  if (physStop == HIGH) {                       // loop open = STOP condition
+    if (isOpening || isClosing || openPulseActive) {
+      stopAll("Physical");                      // enforce stop every loop while open
+    }
+    if (lastPhysicalStop == LOW) {              // transition closed->open: log once
       queueLog("Button Stop", "stop");
-    } else {
-      Serial.println("STOP ignored! Opening.");
+      Serial.println("Physical STOP - loop open");
     }
   }
   lastPhysicalStop = physStop;
 
   // Remote OPEN
   bool remOpen = digitalRead(REMOTE_OPEN);
-  if (remOpen == LOW && lastRemoteOpen == HIGH) {
+  if (remOpen == HIGH && lastRemoteOpen == LOW) {   // rising edge = press
     if (isRemoteAllowed()) {
       if (doOpen("Remote")) queueLog("remote", "open");
     } else {
@@ -355,7 +414,7 @@ void loop() {
 
   // Remote CLOSE
   bool remClose = digitalRead(REMOTE_CLOSE);
-  if (remClose == LOW && lastRemoteClose == HIGH) {
+  if (remClose == HIGH && lastRemoteClose == LOW) {   // rising edge = press
     if (isRemoteAllowed()) {
       if (doClose("Remote")) queueLog("remote", "close");
     } else {
@@ -366,7 +425,7 @@ void loop() {
 
   // Remote STOP
   bool remStop = digitalRead(REMOTE_STOP);
-  if (remStop == LOW && lastRemoteStop == HIGH) {
+  if (remStop == HIGH && lastRemoteStop == LOW) {   // rising edge = press
     if (isRemoteAllowed()) {
       if (!isOpening) {
         stopAll("Remote");
@@ -405,7 +464,12 @@ void logConnectionDebounced(String action) {
 
 BLYNK_CONNECTED() {
   logConnectionDebounced("connected");
-  Serial.println("Blynk connected → logged");
+  // Re-pull the remote schedule from Blynk after a reboot. remoteStartH/EndH/
+  // remoteDays etc. live only in RAM and reset to their hardcoded defaults
+  // (8-18, Mon-Fri) on power loss. Without this sync a power-cycle would wipe
+  // any schedule set from the PWA and silently fall back to the defaults.
+  Blynk.syncVirtual(V7, V8, V9, V10, V11);
+  Serial.println("Blynk connected → logged, schedule synced");
 }
 
 BLYNK_DISCONNECTED() {
