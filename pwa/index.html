@@ -3,218 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DoorCTL</title>
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111113'/><rect x='25' y='10' width='50' height='80' rx='5' fill='%231a1a1e' stroke='%23f5a623' stroke-width='3'/><circle cx='65' cy='50' r='5' fill='%23f5a623'/></svg>">
+<title>DoorCTL — Demo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icmciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ZjhiYWMiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMyMDQyNWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYzIxMzYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5MyIgZmlsbD0idXJsKCNyZykiLz4KPHBhdGggZD0iTTI4IDc4IEE4MCA4MCAwIDAgMSAxNzIgNzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg2YTljNCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNSIvPgo8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijc3IiBmaWxsPSIjZGJlY2Y3Ii8+CjxwYXRoIGQ9Ik0xNjAgNzMgTDU2IDczIEw1NiAxMDAgTDE0NiAxMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE1NTM4ZiIgc3Ryb2tlLXdpZHRoPSIyMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTU2IDEwMCBMMTQ2IDEwMCBMMTQ2IDEyNyBMNDAgMTI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNTUzOGYiIHN0cm9rZS13aWR0aD0iMjAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNjAgNzMgTDU2IDczIEw1NiAxMDAgTDE0NiAxMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTYgMTAwIEwxNDYgMTAwIEwxNDYgMTI3IEw0MCAxMjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="DoorCTL">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0d0d0f; --surface: #17171b; --surface2: #202027; --border: #2a2a34;
-  --text: #f4f4f8; --muted: #6b6b80; --accent-work: #ffb02e; --accent-home: #5cc8ff;
-  --open: #35d07f; --close: #ff5a56; --stop: #ffb02e;
-  --shadow: 0 8px 24px rgba(0,0,0,.4); --shadow-sm: 0 2px 8px rgba(0,0,0,.25);
-  --glow-work: 0 0 20px rgba(255,176,46,.15);
+:root{
+  --bg:#f3ebf7; --bg2:#fbe8ef; --bg3:#fdefe3;
+  --surface:#ffffff; --surface2:#f6effa; --border:#ece1f3;
+  --text:#4a3f66; --muted:#9b90b0; --heading:#3a3057;
+  --accent-work:#9a78d6; --accent-home:#5f87c9;
+  --open:#44ad86; --close:#dd6188; --stop:#dca048;
+  --grad:linear-gradient(135deg,#a98ce0 0%,#e79bc4 100%);
+  --shadow:0 16px 36px -18px rgba(90,55,140,.38); --shadow-sm:0 6px 18px -10px rgba(90,55,140,.28);
+  --glow-work:0 0 0 1px rgba(154,120,214,.3);
+  --radius:22px;
 }
-body.light {
-  --bg: #f0f0f4; --surface: #ffffff; --surface2: #e9e9ef; --border: #dcdce4;
-  --text: #16161a; --muted: #8a8a9a; --accent-work: #e08c00; --accent-home: #0091c7;
-  --open: #1fa85f; --close: #e03b37; --stop: #e08c00;
-  --shadow: 0 8px 24px rgba(0,0,0,.08); --shadow-sm: 0 2px 8px rgba(0,0,0,.05);
-  --glow-work: 0 0 20px rgba(224,140,0,.1);
+body.light{
+  --bg:#17131f; --bg2:#1a1528; --bg3:#1c1626;
+  --surface:#231d33; --surface2:#2c2642; --border:#39314e;
+  --text:#ece3f6; --muted:#9a8fb4; --heading:#f4edfb;
+  --accent-work:#c2a6f0; --accent-home:#93b0e6;
+  --open:#64c49d; --close:#ec7f9e; --stop:#e6b25f;
+  --grad:linear-gradient(135deg,#b490ea 0%,#e79bc4 100%);
+  --shadow:0 18px 40px -16px rgba(0,0,0,.55); --shadow-sm:0 6px 18px -10px rgba(0,0,0,.4);
+  --glow-work:0 0 0 1px rgba(194,166,240,.35);
 }
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
-body { background:var(--bg); font-family:'DM Mono',monospace; color:var(--text); min-height:100vh; max-width:420px; margin:0 auto; overflow-x:hidden; background-image:radial-gradient(circle at 50% 0%, rgba(255,176,46,.04), transparent 45%); background-attachment:fixed; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+body{
+  background:var(--bg);
+  background-image:linear-gradient(170deg,var(--bg) 0%,var(--bg2) 52%,var(--bg3) 100%);
+  background-attachment:fixed;
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--text); min-height:100vh; max-width:420px; margin:0 auto; overflow-x:hidden;
+}
+.screen{display:none;}
+.screen.active{display:block;animation:fadeUp .35s cubic-bezier(.16,1,.3,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
 /* LOGIN */
-#loginScreen { position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 32px; z-index:100; transition:opacity .4s,transform .4s; background-image:radial-gradient(circle at 50% 30%, rgba(255,176,46,.06), transparent 50%); }
-#loginScreen.hidden { opacity:0; transform:translateY(-20px); pointer-events:none; }
-.login-logo { font-family:'Bebas Neue',sans-serif; font-size:56px; letter-spacing:8px; margin-bottom:4px; text-shadow:var(--glow-work); }
-.login-sub { font-size:10px; color:var(--muted); letter-spacing:4px; text-transform:uppercase; margin-bottom:52px; }
-.input-group { width:100%; margin-bottom:14px; }
-.input-label { font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:7px; display:block; }
-.input-field { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:15px 16px; color:var(--text); font-family:'DM Mono',monospace; font-size:14px; outline:none; transition:border-color .2s,box-shadow .2s; }
-.input-field:focus { border-color:var(--accent-work); box-shadow:0 0 0 3px rgba(255,176,46,.1); }
-.login-btn { width:100%; margin-top:8px; padding:17px; background:linear-gradient(135deg, var(--accent-work), #ff9500); color:#000; border:none; border-radius:12px; font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:3px; cursor:pointer; transition:opacity .2s,transform .1s,box-shadow .2s; box-shadow:var(--glow-work); }
-.login-btn:active { transform:scale(0.97); opacity:.9; }
-.login-btn:disabled { opacity:.5; }
-.login-err { margin-top:12px; font-size:11px; color:var(--close); text-align:center; min-height:16px; }
+#loginScreen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px;z-index:100;transition:opacity .4s,transform .4s;
+  background-image:linear-gradient(170deg,var(--bg) 0%,var(--bg2) 52%,var(--bg3) 100%);}
+#loginScreen.hidden{opacity:0;transform:translateY(-20px);pointer-events:none;}
+.login-logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:40px;letter-spacing:1px;color:var(--heading);margin-bottom:4px;}
+.login-sub{font-size:10px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:46px;font-weight:600;}
+.input-group{width:100%;max-width:320px;margin-bottom:14px;}
+.input-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;display:block;font-weight:600;}
+.input-field{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:15px 16px;color:var(--text);font-family:'Inter',monospace;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;box-shadow:var(--shadow-sm);}
+.input-field:focus{border-color:var(--accent-work);box-shadow:0 0 0 3px rgba(154,120,214,.16);}
+.login-btn{width:100%;max-width:320px;margin-top:8px;padding:16px;background:var(--grad);color:#fff;border:none;border-radius:14px;font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;letter-spacing:1px;cursor:pointer;transition:opacity .2s,transform .1s;box-shadow:0 14px 26px -12px rgba(150,95,200,.7);}
+.login-btn:active{transform:scale(.97);opacity:.92;}
+.login-btn:disabled{opacity:.5;}
+.login-err{margin-top:12px;font-size:11px;color:var(--close);text-align:center;min-height:16px;font-weight:600;}
 
 /* APP */
-#app { opacity:0; transition:opacity .4s; pointer-events:none; }
-#app.visible { opacity:1; pointer-events:all; }
-.screen { display:none; }
-.screen.active { display:block; animation:fadeUp .35s cubic-bezier(.16,1,.3,1); }
-@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+#app{opacity:0;transition:opacity .4s;pointer-events:none;}
+#app.visible{opacity:1;pointer-events:all;}
 
 /* TOPBAR */
-.topbar { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(13,13,15,.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); max-width:420px; margin:0 auto; }
-body.light .topbar { background:rgba(240,240,244,.82); }
-.app-logo { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:4px; cursor:pointer; }
-.topbar-right { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
-.icon-btn { font-size:9px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; cursor:pointer; padding:7px 11px; border:1px solid var(--border); border-radius:8px; transition:all .2s; background:var(--surface); }
-.icon-btn:hover { color:var(--text); border-color:var(--text); }
-.icon-btn.danger:hover { color:var(--close); border-color:var(--close); }
-.icon-btn.active { color:var(--accent-work); border-color:var(--accent-work); box-shadow:var(--glow-work); }
-.user-badge { font-size:9px; color:#e879c4; letter-spacing:1px; padding:7px 11px; border:1px solid rgba(232,121,196,.35); border-radius:8px; background:rgba(232,121,196,.08); text-shadow:0 0 12px rgba(232,121,196,.5); box-shadow:0 0 16px rgba(232,121,196,.12); }
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border);max-width:420px;margin:0 auto;}
+.app-logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;letter-spacing:.5px;color:var(--heading);cursor:pointer;}
+.topbar-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+.icon-btn{font-size:10px;color:var(--muted);letter-spacing:.5px;font-weight:600;cursor:pointer;padding:8px 11px;border:1.5px solid var(--border);border-radius:11px;transition:all .2s;background:var(--surface);}
+.icon-btn:hover{color:var(--heading);border-color:var(--accent-work);}
+.icon-btn.danger:hover{color:var(--close);border-color:var(--close);}
+.icon-btn.active{color:var(--accent-work);border-color:var(--accent-work);background:rgba(154,120,214,.08);}
+.user-badge{font-size:10px;color:var(--accent-work);letter-spacing:.5px;font-weight:700;padding:8px 12px;border:1.5px solid rgba(154,120,214,.3);border-radius:11px;background:rgba(154,120,214,.08);}
 
 /* LOCATION SWITCHER */
-.loc-switcher { margin:20px 20px 0; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:5px; display:grid; grid-template-columns:1fr 1fr; gap:5px; box-shadow:var(--shadow-sm); }
-.loc-btn { padding:13px; border-radius:10px; border:none; background:transparent; color:var(--muted); font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:2px; cursor:pointer; transition:all .25s; display:flex; align-items:center; justify-content:center; gap:6px; }
-.loc-btn.active-work { background:linear-gradient(135deg, rgba(255,176,46,.12), rgba(255,176,46,.04)); color:var(--accent-work); box-shadow:0 0 0 1px rgba(255,176,46,.25); }
-.loc-btn.active-home { background:linear-gradient(135deg, rgba(92,200,255,.12), rgba(92,200,255,.04)); color:var(--accent-home); box-shadow:0 0 0 1px rgba(92,200,255,.25); }
+.loc-switcher{margin:18px 18px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:5px;box-shadow:var(--shadow-sm);}
+.loc-btn{padding:13px;border-radius:12px;border:none;background:transparent;color:var(--muted);font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;letter-spacing:.5px;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.loc-btn.active-work{background:var(--grad);color:#fff;box-shadow:0 8px 18px -10px rgba(150,95,200,.7);}
+.loc-btn.active-home{background:var(--grad);color:#fff;}
 
 /* SECTION HEADER */
-.section-header { padding:26px 20px 14px; display:flex; align-items:baseline; gap:10px; }
-.section-title { font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:2px; }
-.section-count { font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; }
+.section-header{padding:24px 20px 12px;display:flex;align-items:baseline;gap:10px;}
+.section-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;letter-spacing:0;color:var(--heading);}
+.section-count{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600;}
 
 /* DOOR CARDS */
-.doors-list { padding:0 20px 40px; display:flex; flex-direction:column; gap:12px; }
-.door-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; transition:border-color .3s,box-shadow .3s,transform .2s; box-shadow:var(--shadow-sm); }
-.door-card:hover { box-shadow:var(--shadow); }
-.door-top { padding:18px 18px 15px; display:flex; align-items:center; gap:14px; }
-.door-num { font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:1; color:var(--border); width:36px; flex-shrink:0; transition:color .3s,text-shadow .3s; }
-.door-info { flex:1; }
-.door-name { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:1px; margin-bottom:4px; }
-.door-status-badge { font-size:9px; letter-spacing:1px; padding:3px 9px; border-radius:20px; display:inline-block; margin-bottom:2px; font-weight:500; }
-.status-online { background:rgba(53,208,127,.14); color:var(--open); border:1px solid rgba(53,208,127,.3); }
-.status-offline { background:rgba(255,90,86,.14); color:var(--close); border:1px solid rgba(255,90,86,.3); }
-.status-checking { background:rgba(255,176,46,.14); color:var(--stop); border:1px solid rgba(255,176,46,.3); }
-.door-id { font-size:9px; color:var(--muted); letter-spacing:1px; }
-.door-progress-wrap { height:4px; background:var(--border); margin:0 18px 15px; border-radius:3px; overflow:hidden; display:none; }
-.door-progress-bar { height:100%; width:0%; border-radius:3px; transition:width .1s linear; }
-.door-card.animating-open .door-progress-wrap { display:block; }
-.door-card.animating-close .door-progress-wrap { display:block; }
-.door-card.animating-open .door-progress-bar { background:var(--open); box-shadow:0 0 8px var(--open); }
-.door-card.animating-close .door-progress-bar { background:var(--close); box-shadow:0 0 8px var(--close); }
-.door-card.animating-open { border-color:rgba(53,208,127,.4); box-shadow:0 0 24px rgba(53,208,127,.12); }
-.door-card.animating-close { border-color:rgba(255,90,86,.4); box-shadow:0 0 24px rgba(255,90,86,.12); }
-.door-card.animating-open .door-num { color:var(--open); text-shadow:0 0 16px rgba(53,208,127,.5); }
-.door-card.animating-close .door-num { color:var(--close); text-shadow:0 0 16px rgba(255,90,86,.5); }
-.door-blocked { border-color:rgba(255,90,86,.25) !important; }
-.door-num-online { color:var(--open) !important; text-shadow:0 0 14px rgba(53,208,127,.35); }
-.door-num-offline { color:var(--muted) !important; }
-.status-offline { background:rgba(107,107,128,.14) !important; color:var(--muted) !important; border:1px solid rgba(107,107,128,.3) !important; }
-.door-controls { display:grid; grid-template-columns:1fr auto 1fr; gap:1px; background:var(--border); border-top:1px solid var(--border); }
-.ctrl { background:var(--surface); border:none; padding:18px 10px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:7px; transition:background .15s,transform .1s; position:relative; overflow:hidden; }
-.ctrl:active:not(:disabled) { transform:scale(0.95); }
-.ctrl:disabled { opacity:.28; cursor:not-allowed; }
-.ctrl-icon { font-size:22px; line-height:1; font-weight:bold; }
-.ctrl-label { font-size:9px; letter-spacing:2px; text-transform:uppercase; font-weight:500; }
-.ctrl.open { background:linear-gradient(180deg, rgba(53,208,127,.08), var(--surface)); }
-.ctrl.open:active:not(:disabled) { background:rgba(53,208,127,.2); }
-.ctrl.open .ctrl-icon { color:var(--open); }
-.ctrl.open .ctrl-label { color:var(--open); }
-.ctrl.stop { background:var(--surface2); }
-.ctrl.stop:active:not(:disabled) { background:rgba(255,176,46,.2); }
-.ctrl.stop .ctrl-icon { color:var(--stop); font-size:16px; }
-.ctrl.stop .ctrl-label { color:var(--stop); }
-.ctrl.close { background:linear-gradient(180deg, rgba(255,90,86,.08), var(--surface)); }
-.ctrl.close:active:not(:disabled) { background:rgba(255,90,86,.2); }
-.ctrl.close .ctrl-icon { color:var(--close); }
-.ctrl.close .ctrl-label { color:var(--close); }
-.ripple-el { position:absolute; border-radius:50%; width:80px; height:80px; margin-top:-40px; margin-left:-40px; animation:rpl .5s ease-out forwards; pointer-events:none; }
-.open .ripple-el { background:rgba(53,208,127,.25); }
-.close .ripple-el { background:rgba(255,90,86,.25); }
-.stop .ripple-el { background:rgba(255,176,46,.25); }
-@keyframes rpl { from{transform:scale(0);opacity:1} to{transform:scale(2.5);opacity:0} }
-.readonly-badge { display:none; margin:0 18px 15px; font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; text-align:center; padding:8px; border:1px dashed var(--border); border-radius:8px; }
-.time-blocked-badge { margin:0 18px 15px; font-size:9px; color:var(--close); letter-spacing:1.5px; text-transform:uppercase; text-align:center; padding:8px; border:1px dashed rgba(255,90,86,.35); border-radius:8px; display:none; background:rgba(255,90,86,.04); }
+.doors-list{padding:0 18px 40px;display:flex;flex-direction:column;gap:14px;}
+.door-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .3s,box-shadow .3s,transform .2s;box-shadow:var(--shadow-sm);}
+.door-card:hover{box-shadow:var(--shadow);}
+.door-top{padding:18px 18px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.door-num{display:none;}
+.door-info{flex:1;min-width:0;}
+.door-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;letter-spacing:0;color:var(--heading);margin-bottom:6px;}
+.door-time{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;flex-shrink:0;padding-top:3px;font-variant-numeric:tabular-nums;}
+.door-status-badge{font-size:10px;letter-spacing:.3px;padding:4px 10px;border-radius:20px;display:inline-block;font-weight:600;}
+.status-online{background:rgba(68,173,134,.14);color:var(--open);border:1px solid rgba(68,173,134,.3);}
+.status-offline{background:rgba(155,144,176,.14);color:var(--muted);border:1px solid rgba(155,144,176,.3);}
+.status-checking{background:rgba(220,160,72,.14);color:var(--stop);border:1px solid rgba(220,160,72,.3);}
+.door-id{font-size:10px;color:var(--muted);letter-spacing:.3px;}
+.door-progress-wrap{height:5px;background:var(--surface2);margin:0 18px 14px;border-radius:4px;overflow:hidden;display:block;}
+.door-progress-bar{height:100%;width:0%;border-radius:4px;transition:width .1s linear;}
+.door-card.animating-open .door-progress-bar{background:var(--open);}
+.door-card.animating-close .door-progress-bar{background:var(--close);}
+.door-card.animating-open{border-color:rgba(68,173,134,.45);box-shadow:0 0 26px -6px rgba(68,173,134,.3);}
+.door-card.animating-close{border-color:rgba(221,97,136,.45);box-shadow:0 0 26px -6px rgba(221,97,136,.3);}
+.door-blocked{border-color:rgba(221,97,136,.3)!important;}
+.door-num-online,.door-num-offline{display:none;}
+.door-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:0 16px 16px;background:transparent;}
+.ctrl{background:var(--surface2);border:none;border-radius:13px;padding:13px 6px;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;transition:transform .1s,filter .15s,opacity .2s;position:relative;overflow:hidden;}
+.ctrl:active:not(:disabled){transform:scale(.95);}
+.ctrl:hover:not(:disabled){filter:brightness(1.06);}
+.ctrl:disabled{opacity:.4;cursor:not-allowed;}
+.ctrl-icon{font-size:15px;line-height:1;font-weight:bold;color:#fff;}
+.ctrl-label{font-size:12px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:#fff;}
+.ctrl.open{background:var(--open);}
+.ctrl.stop{background:var(--stop);}
+.ctrl.close{background:var(--close);}
+.ctrl.open .ctrl-icon,.ctrl.open .ctrl-label,.ctrl.stop .ctrl-icon,.ctrl.stop .ctrl-label,.ctrl.close .ctrl-icon,.ctrl.close .ctrl-label{color:#fff;}
+.ctrl.stop .ctrl-icon{font-size:12px;}
+.ripple-el{position:absolute;border-radius:50%;width:80px;height:80px;margin-top:-40px;margin-left:-40px;animation:rpl .5s ease-out forwards;pointer-events:none;background:rgba(255,255,255,.4);}
+@keyframes rpl{from{transform:scale(0);opacity:1}to{transform:scale(2.5);opacity:0}}
+.readonly-badge{display:none;margin:0 18px 14px;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;text-align:center;padding:9px;border:1px dashed var(--border);border-radius:10px;font-weight:600;}
+.time-blocked-badge{margin:0 18px 14px;font-size:10px;color:var(--close);letter-spacing:.8px;text-transform:uppercase;text-align:center;padding:9px;border:1px dashed rgba(221,97,136,.4);border-radius:10px;display:none;background:rgba(221,97,136,.05);font-weight:600;}
 
 /* ADMIN */
-.admin-header { padding:26px 20px 8px; position:fixed; left:0; right:0; z-index:40; background:rgba(13,13,15,.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); max-width:420px; margin:0 auto; }
-body.light .admin-header { background:rgba(240,240,244,.82); }
-.admin-title { font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:2px; margin-bottom:4px; }
-.admin-sub { font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:18px; }
-.admin-tabs { display:flex; gap:8px; padding:0 20px 18px; }
-.admin-tab { flex:1; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--muted); font-family:'DM Mono',monospace; font-size:10px; cursor:pointer; transition:all .2s; text-transform:uppercase; letter-spacing:1px; }
-.admin-tab.active { background:linear-gradient(135deg, rgba(255,176,46,.12), rgba(255,176,46,.04)); color:var(--accent-work); border-color:var(--accent-work); }
-.users-list { padding:0 20px; display:flex; flex-direction:column; gap:9px; }
-.user-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:15px 16px; display:flex; align-items:center; justify-content:space-between; box-shadow:var(--shadow-sm); }
-.user-card-info { flex:1; }
-.user-card-name { font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:1px; margin-bottom:3px; }
-.user-card-meta { font-size:9px; color:var(--muted); letter-spacing:1px; }
-.user-card-role { font-size:8px; letter-spacing:1px; padding:3px 9px; border-radius:20px; text-transform:uppercase; margin-left:8px; }
-.role-admin { background:rgba(255,176,46,.14); color:var(--accent-work); border:1px solid rgba(255,176,46,.3); }
-.role-operator { background:rgba(92,200,255,.14); color:var(--accent-home); border:1px solid rgba(92,200,255,.3); }
-.role-readonly { background:rgba(107,107,128,.14); color:var(--muted); border:1px solid rgba(107,107,128,.3); }
-.user-actions { display:flex; gap:6px; }
-.user-edit-btn,.user-del-btn { width:30px; height:30px; border-radius:8px; border:1px solid var(--border); background:transparent; cursor:pointer; font-size:12px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
-.user-edit-btn { color:var(--accent-work); }
-.user-edit-btn:hover { border-color:var(--accent-work); background:rgba(255,176,46,.08); }
-.user-del-btn { color:var(--muted); }
-.user-del-btn:hover { border-color:var(--close); color:var(--close); }
-.add-user-btn { margin:18px 20px 40px; width:calc(100% - 40px); padding:16px; background:rgba(255,176,46,.05); border:1.5px dashed rgba(255,176,46,.4); border-radius:14px; color:var(--accent-work); font-family:'DM Mono',monospace; font-size:13px; font-weight:500; letter-spacing:.5px; cursor:pointer; transition:all .2s; }
-.add-user-btn:hover { border-color:var(--accent-work); color:var(--accent-work); }
+.admin-header{padding:24px 20px 8px;position:fixed;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:420px;margin:0 auto;}
+.admin-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;color:var(--heading);margin-bottom:4px;}
+.admin-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;font-weight:600;}
+.admin-tabs{display:flex;gap:8px;padding:0 20px 18px;}
+.admin-tab{flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--muted);font-family:'Inter',monospace;font-weight:600;font-size:11px;cursor:pointer;transition:all .2s;letter-spacing:.3px;}
+.admin-tab.active{background:var(--grad);color:#fff;border-color:transparent;}
+.users-list{padding:0 20px;display:flex;flex-direction:column;gap:10px;}
+.user-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm);}
+.user-card-info{flex:1;}
+.user-card-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;color:var(--heading);margin-bottom:3px;}
+.user-card-meta{font-size:10px;color:var(--muted);letter-spacing:.3px;}
+.user-card-role{font-size:9px;letter-spacing:.5px;padding:3px 10px;border-radius:20px;text-transform:uppercase;margin-left:8px;font-weight:700;}
+.role-admin{background:rgba(154,120,214,.14);color:var(--accent-work);border:1px solid rgba(154,120,214,.3);}
+.role-operator{background:rgba(95,135,201,.14);color:var(--accent-home);border:1px solid rgba(95,135,201,.3);}
+.role-readonly{background:rgba(155,144,176,.14);color:var(--muted);border:1px solid rgba(155,144,176,.3);}
+.user-actions{display:flex;gap:6px;}
+.user-edit-btn,.user-del-btn{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.user-edit-btn{color:var(--accent-work);}
+.user-edit-btn:hover{border-color:var(--accent-work);background:rgba(154,120,214,.08);}
+.user-del-btn{color:var(--muted);}
+.user-del-btn:hover{border-color:var(--close);color:var(--close);}
+.add-user-btn{margin:18px 20px 40px;width:calc(100% - 40px);padding:16px;background:rgba(154,120,214,.06);border:1.5px dashed rgba(154,120,214,.4);border-radius:16px;color:var(--accent-work);font-family:'Inter',monospace;font-weight:600;font-size:13px;letter-spacing:.3px;cursor:pointer;transition:all .2s;}
+.add-user-btn:hover{border-color:var(--accent-work);background:rgba(154,120,214,.1);}
 
-/* REMOTES SECTION */
-.remotes-panel { padding:0 20px 40px; }
-.remote-schedule-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:12px; box-shadow:var(--shadow-sm); }
-.remote-schedule-title { font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:1px; margin-bottom:14px; }
-.schedule-row { display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-.schedule-label { font-size:9px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; width:60px; flex-shrink:0; }
-.schedule-input { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:9px 10px; color:var(--text); font-family:'DM Mono',monospace; font-size:12px; outline:none; width:60px; text-align:center; transition:border-color .2s; }
-.schedule-input:focus { border-color:var(--accent-work); }
-.days-grid { display:flex; gap:5px; flex-wrap:wrap; }
-.day-btn { width:34px; height:34px; border-radius:8px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:9px; cursor:pointer; transition:all .2s; font-family:'DM Mono',monospace; }
-.day-btn.selected { background:var(--accent-work); color:#000; border-color:var(--accent-work); box-shadow:var(--glow-work); }
-.save-schedule-btn { width:100%; margin-top:14px; padding:14px; background:linear-gradient(135deg, var(--accent-work), #ff9500); color:#000; border:none; border-radius:12px; font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:2px; cursor:pointer; transition:transform .1s,opacity .2s; box-shadow:var(--glow-work); }
-.save-schedule-btn:active { transform:scale(0.98); opacity:.9; }
+/* REMOTES */
+.remotes-panel{padding:0 20px 40px;}
+.remote-schedule-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow-sm);}
+.remote-schedule-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;color:var(--heading);margin-bottom:14px;}
+.schedule-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.schedule-label{font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;width:60px;flex-shrink:0;font-weight:600;}
+.schedule-input{background:var(--surface2);border:1.5px solid var(--border);border-radius:11px;padding:10px;color:var(--text);font-family:'Inter',monospace;font-size:13px;outline:none;width:60px;text-align:center;transition:border-color .2s;}
+.schedule-input:focus{border-color:var(--accent-work);}
+.days-grid{display:flex;gap:5px;flex-wrap:wrap;}
+.day-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:10px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',monospace;}
+.day-btn.selected{background:var(--grad);color:#fff;border-color:transparent;}
+.save-schedule-btn{width:100%;margin-top:14px;padding:15px;background:var(--grad);color:#fff;border:none;border-radius:14px;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px;cursor:pointer;transition:transform .1s,opacity .2s;box-shadow:0 12px 24px -12px rgba(150,95,200,.7);}
+.save-schedule-btn:active{transform:scale(.98);opacity:.9;}
 
 /* HISTORY */
-.history-header { padding:26px 20px 16px; position:fixed; left:0; right:0; z-index:40; background:rgba(13,13,15,.97); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); max-width:420px; margin:0 auto; }
-body.light .history-header { background:rgba(240,240,244,.82); }
-.history-title { font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:2px; margin-bottom:4px; }
-.history-sub { font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; }
-.history-list { padding:0 20px 40px; display:flex; flex-direction:column; gap:7px; }
-.log-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:13px 14px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:border-color .2s,background .2s; }
-.log-card.selected { border-color:var(--accent-work); background:rgba(255,176,46,.08); }
-.log-checkbox { width:18px; height:18px; border:1.5px solid var(--muted); border-radius:5px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; transition:all .2s; color:var(--text); }
-.log-card.selected .log-checkbox { background:var(--accent-work); border-color:var(--accent-work); color:#000; }
-.week-header { padding:6px 20px 6px; font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; }
-.log-action-badge { width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
-.log-open { background:rgba(53,208,127,.14); color:var(--open); border:1px solid rgba(53,208,127,.3); }
-.log-close { background:rgba(255,90,86,.14); color:var(--close); border:1px solid rgba(255,90,86,.3); }
-.log-stop { background:rgba(255,176,46,.14); color:var(--stop); border:1px solid rgba(255,176,46,.3); }
-.log-remote { background:rgba(155,89,182,.14); color:#b57ad6; border:1px solid rgba(155,89,182,.3); }
-.log-info { flex:1; }
-.log-door { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:1px; margin-bottom:2px; }
-.log-user { font-size:10px; color:var(--accent-work); letter-spacing:1px; }
-.log-time { font-size:9px; color:var(--muted); letter-spacing:1px; text-align:right; flex-shrink:0; }
-.pass-wrap { position:relative; }
-.pass-toggle { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--muted); cursor:pointer; font-size:16px; padding:4px; }
+.history-header{padding:24px 20px 16px;position:fixed;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);max-width:420px;margin:0 auto;}
+.history-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:26px;color:var(--heading);margin-bottom:4px;}
+.history-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;}
+.history-list{padding:0 20px 40px;display:flex;flex-direction:column;gap:8px;}
+.log-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .2s,background .2s;box-shadow:var(--shadow-sm);}
+.log-card.selected{border-color:var(--accent-work);background:rgba(154,120,214,.08);}
+.log-checkbox{width:18px;height:18px;border:1.5px solid var(--muted);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s;color:var(--text);}
+.log-card.selected .log-checkbox{background:var(--accent-work);border-color:var(--accent-work);color:#fff;}
+.week-header{padding:8px 4px 4px;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600;}
+.log-time{font-size:10px;color:var(--muted);letter-spacing:.3px;text-align:left;flex-shrink:0;width:42px;line-height:1.5;font-variant-numeric:tabular-nums;}
+.log-info{flex:1;min-width:0;}
+.log-door{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--heading);margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.log-user{font-size:12px;color:var(--muted);letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.log-tag{font-size:12px;font-weight:700;color:#fff;padding:6px 15px;border-radius:99px;flex-shrink:0;text-transform:lowercase;letter-spacing:.3px;}
+.log-tag.log-open{background:var(--open);color:#fff;border:none;}
+.log-tag.log-close{background:var(--close);color:#fff;border:none;}
+.log-tag.log-stop{background:var(--stop);color:#fff;border:none;}
+.log-tag.log-remote{background:var(--accent-work);color:#fff;border:none;}
+.pass-wrap{position:relative;}
+.pass-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px;}
 
 /* MODAL */
-.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:200; display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s; }
-.modal-overlay.show { opacity:1; pointer-events:all; }
-.modal { background:var(--surface); border:1px solid var(--border); border-radius:24px 24px 0 0; padding:26px 24px 40px; width:100%; max-width:420px; transform:translateY(100%); transition:transform .35s cubic-bezier(.175,.885,.32,1.275); max-height:90vh; overflow-y:auto; box-shadow:0 -8px 40px rgba(0,0,0,.4); }
-.modal-overlay.show .modal { transform:translateY(0); }
-.modal-title { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:2px; margin-bottom:22px; }
-.modal-field { margin-bottom:14px; }
-.modal-label { font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:7px; display:block; }
-.modal-input { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:13px 14px; color:var(--text); font-family:'DM Mono',monospace; font-size:13px; outline:none; transition:border-color .2s,box-shadow .2s; }
-.modal-input:focus { border-color:var(--accent-work); box-shadow:0 0 0 3px rgba(255,176,46,.1); }
-.modal-select { width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:13px 14px; color:var(--text); font-family:'DM Mono',monospace; font-size:13px; outline:none; }
-.modal-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:22px; }
-.modal-btn { padding:15px; border-radius:12px; border:none; font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:2px; cursor:pointer; transition:opacity .2s,transform .1s; }
-.modal-btn:active { opacity:.7; transform:scale(0.98); }
-.modal-btn.cancel { background:var(--surface2); color:var(--muted); }
-.modal-btn.confirm { background:linear-gradient(135deg, var(--accent-work), #ff9500); color:#000; }
-.modal-btn:disabled { opacity:.5; }
-.time-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.modal-overlay{position:fixed;inset:0;background:rgba(40,25,60,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:28px 28px 0 0;padding:26px 24px 40px;width:100%;max-width:420px;transform:translateY(100%);transition:transform .35s cubic-bezier(.175,.885,.32,1.275);max-height:90vh;overflow-y:auto;box-shadow:0 -12px 44px -12px rgba(50,30,80,.4);}
+.modal-overlay.show .modal{transform:translateY(0);}
+.modal-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:var(--heading);margin-bottom:22px;}
+.modal-field{margin-bottom:14px;}
+.modal-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;display:block;font-weight:600;}
+.modal-input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:13px;padding:13px 14px;color:var(--text);font-family:'Inter',monospace;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s;}
+.modal-input:focus{border-color:var(--accent-work);box-shadow:0 0 0 3px rgba(154,120,214,.14);}
+.modal-select{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:13px;padding:13px 14px;color:var(--text);font-family:'Inter',monospace;font-size:13px;outline:none;}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+.modal-btn{padding:15px;border-radius:14px;border:none;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px;cursor:pointer;transition:opacity .2s,transform .1s;}
+.modal-btn:active{opacity:.8;transform:scale(.98);}
+.modal-btn.cancel{background:var(--surface2);color:var(--muted);}
+.modal-btn.confirm{background:var(--grad);color:#fff;}
+.modal-btn:disabled{opacity:.5;}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 
 /* TOAST */
-.toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--surface2); border:1px solid var(--border); border-radius:24px; padding:11px 22px; font-size:11px; letter-spacing:.5px; white-space:nowrap; z-index:999; transition:transform .35s cubic-bezier(.175,.885,.32,1.275); pointer-events:none; box-shadow:var(--shadow); }
-.toast.show { transform:translateX(-50%) translateY(0); }
-.toast.t-open { border-color:var(--open); color:var(--open); }
-.toast.t-close { border-color:var(--close); color:var(--close); }
-.toast.t-stop { border-color:var(--stop); color:var(--stop); }
-.toast.t-ok { border-color:var(--open); color:var(--open); }
-.toast.t-err { border-color:var(--close); color:var(--close); }
-.empty-state { padding:40px 20px; text-align:center; color:var(--muted); font-size:11px; letter-spacing:1px; }
-
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:12px 22px;font-size:12px;font-weight:600;letter-spacing:.3px;white-space:nowrap;z-index:999;transition:transform .35s cubic-bezier(.175,.885,.32,1.275);pointer-events:none;box-shadow:var(--shadow);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.t-open{border-color:var(--open);color:var(--open);}
+.toast.t-close{border-color:var(--close);color:var(--close);}
+.toast.t-stop{border-color:var(--stop);color:var(--stop);}
+.toast.t-ok{border-color:var(--open);color:var(--open);}
+.toast.t-err{border-color:var(--close);color:var(--close);}
+.empty-state{padding:40px 20px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.3px;}
 </style>
 </head>
 <body>
@@ -223,6 +220,7 @@ body.light .history-header { background:rgba(240,240,244,.82); }
 <div id="loginScreen">
   <div class="login-logo">DOORCTL</div>
   <div class="login-sub">Door Control System</div>
+  <div style="margin:0 0 30px;padding:4px 14px;border:1px solid var(--border);border-radius:20px;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-weight:600;">Demo Mode</div>
   <form onsubmit="doLogin(); return false;" autocomplete="on">
     <div class="input-group">
       <label class="input-label">Username</label>
@@ -236,12 +234,21 @@ body.light .history-header { background:rgba(240,240,244,.82); }
   </form>
   <button class="login-btn" id="biometricBtn" onclick="biometricLogin()" style="display:none;margin-top:10px;background:var(--surface2);color:var(--text);border:1px solid var(--border);">🔑 Fingerprint / Face ID</button>
   <div class="login-err" id="loginErr"></div>
+  <div style="margin-top:18px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);max-width:300px;width:100%;box-sizing:border-box;box-shadow:var(--shadow-sm);">
+    <div style="font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;font-weight:600;">Demo Credentials</div>
+    <div style="font-size:12px;line-height:1.9;color:var(--text);">
+      <div><span style="color:var(--muted)">admin</span> &nbsp;&middot; admin / demo123</div>
+      <div><span style="color:var(--muted)">operator</span> &middot; operator / demo123</div>
+      <div><span style="color:var(--muted)">read-only</span> &middot; viewer / demo123</div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:10px;line-height:1.5;">Doors animate but control nothing. All data is local &amp; fake.</div>
+  </div>
 </div>
 
 <!-- APP -->
 <div id="app">
   <div class="topbar">
-    <div class="app-logo" id="appLogo">DOORCTL</div>
+    <div class="app-logo" id="appLogo">DOORCTL<span style="font-size:8px;letter-spacing:1px;color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:1px 6px;margin-left:7px;vertical-align:middle;font-weight:600;font-family:'Inter',sans-serif;">DEMO</span></div>
     <div class="topbar-right">
       <div class="icon-btn" id="historyBtn" onclick="showScreen('history')" style="display:none">📋 Log</div>
       <div class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</div>
@@ -304,10 +311,10 @@ body.light .history-header { background:rgba(240,240,244,.82); }
                 <stop offset="100%" style="stop-color:#5C3210"/>
               </linearGradient>
               <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" style="stop-color:#000000;stop-opacity:0.3"/>
+                <stop offset="0%" style="stop-color:#fff000;stop-opacity:0.3"/>
                 <stop offset="30%" style="stop-color:#D4925A;stop-opacity:0.15"/>
                 <stop offset="50%" style="stop-color:#E8A870;stop-opacity:0.08"/>
-                <stop offset="100%" style="stop-color:#000000;stop-opacity:0.35"/>
+                <stop offset="100%" style="stop-color:#fff000;stop-opacity:0.35"/>
               </linearGradient>
               <radialGradient id="btn" cx="38%" cy="32%" r="65%">
                 <stop offset="0%" style="stop-color:#FF8FA8"/><stop offset="40%" style="stop-color:#D94060"/>
@@ -410,7 +417,7 @@ body.light .history-header { background:rgba(240,240,244,.82); }
       <div style="margin-bottom:8px"><div class="icon-btn" onclick="showScreen('doors')" style="display:inline-flex">← Back</div></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
         <div class="history-title" style="margin-bottom:0">Activity Log</div>
-        <button onclick="openConnModal()" id="espStatusBtn" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:20px;padding:5px 10px;cursor:pointer;font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;">
+        <button onclick="openConnModal()" id="espStatusBtn" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:20px;padding:5px 10px;cursor:pointer;font-family:'Inter',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;">
           <div id="espDot" style="width:9px;height:9px;border-radius:50%;background:var(--accent-work);transition:background .4s;flex-shrink:0"></div>
           <span id="espStatusLabel">ESP32 STATUS</span>
         </button>
@@ -428,7 +435,7 @@ body.light .history-header { background:rgba(240,240,244,.82); }
 <!-- MODAL: ESP32 CONNECTION HISTORY -->
 <div class="modal-overlay" id="connModalOverlay" onclick="if(event.target===this)closeConnModal()" style="z-index:300">
   <div class="modal" style="max-height:70vh;overflow-y:auto">
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;margin-bottom:2px">ESP32 Status</div>
+    <div style="font-family:'Poppins',sans-serif;font-size:22px;letter-spacing:2px;margin-bottom:2px">ESP32 Status</div>
     <div id="connModalSub" style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Connection History</div>
     <div id="connModalList"><div class="empty-state">Loading...</div></div>
   </div>
@@ -500,17 +507,111 @@ body.light .history-header { background:rgba(240,240,244,.82); }
 
 <div class="toast" id="toast"></div>
 
-<script src="config.js"></script>
 <script>
-// SUPABASE_URL, SUPABASE_KEY, and BLYNK_TOKENS are defined in config.js
-// (gitignored — never committed). See config.example.js for the expected shape.
-const BLYNK_PINS = { open:'V1', close:'V2', stop:'V3' };
+// ── DEMO BUILD ── all backend calls are mocked locally (see below). ──
+const SUPABASE_URL = 'https://demo.local';
+const SUPABASE_KEY = 'demo-public-key';
+const BLYNK_TOKENS = { 'W1':'DEMO','W2':'DEMO','W3':'DEMO','W4':'DEMO' };
+const BLYNK_PINS = {
+  'W1': { open:'V1', close:'V2', stop:'V3' },
+  'W2': { open:'V1', close:'V2', stop:'V3' },
+  'W3': { open:'V1', close:'V2', stop:'V3' },
+  'W4': { open:'V1', close:'V2', stop:'V3' }
+};
+// Demo: every door is treated as self-latching so all pill controls are live.
+const MIDOPEN_CONTROL = {
+  'W1': { stop: true, close: true },
+  'W2': { stop: true, close: true },
+  'W3': { stop: true, close: true },
+  'W4': { stop: true, close: true }
+};
 const LOCATIONS = {
   work: { label:'Office', doors:[{id:'W1',name:'Loading Dock 1'},{id:'W2',name:'Loading Dock 2'},{id:'W3',name:'Loading Dock 3'},{id:'W4',name:'Loading Dock 4'}] }
 };
-const ANIM_DURATION = 32000;
+const ANIM_DURATIONS = {
+  'W1': 32000, 'W2': 28000, 'W3': 24000, 'W4': 30000
+};
+const ANIM_DEFAULT = 32000;
+function animDur(doorId) { return ANIM_DURATIONS[doorId] || ANIM_DEFAULT; }
 let currentUser = null, currentLoc = 'work', editingUsername = null, animTimers = {};
 let remoteSchedule = { startH:8, startM:0, endH:18, endM:0, days:'1,2,3,4,5' };
+
+// ═══════════════════════════════════════════════════════════════
+//  DEMO MODE — fully local mock backend. Every Supabase / Blynk
+//  call is intercepted and answered with fake data. Nothing real is
+//  contacted, no secrets exist, each visitor is isolated to their own
+//  browser, and door buttons animate but control nothing.
+// ═══════════════════════════════════════════════════════════════
+const DEMO_USERS = {
+  admin:    { username:'admin',    password:'demo123', role:'admin',     locations:'work', start_hour:null, end_hour:null, allowed_days:'0,1,2,3,4,5,6', start_minute:null, end_minute:null },
+  operator: { username:'operator', password:'demo123', role:'operator',  locations:'work', start_hour:null, end_hour:null, allowed_days:'0,1,2,3,4,5,6', start_minute:null, end_minute:null },
+  viewer:   { username:'viewer',   password:'demo123', role:'read_only', locations:'work', start_hour:null, end_hour:null, allowed_days:'0,1,2,3,4,5,6', start_minute:null, end_minute:null }
+};
+let DEMO_LOGS = (() => {
+  const now = Date.now(); let id = 1000;
+  const mk = (mins, username, action, door='W1', name='Loading Dock 1') =>
+    ({ id:id++, username, door_id:door, door_name:name, action, location:'work', created_at:new Date(now - mins*60000).toISOString() });
+  return [
+    mk(4,'admin','open'), mk(9,'admin','close','W2','Loading Dock 2'),
+    mk(45,'operator','open','W3','Loading Dock 3'), mk(52,'remote','open'),
+    mk(70,'Button Stop','stop','W2','Loading Dock 2'), mk(95,'operator','close'),
+    mk(60*7,'admin','open','W4','Loading Dock 4'), mk(60*7+6,'admin','close','W4','Loading Dock 4'),
+    mk(60*30,'operator','open'), mk(60*30+12,'remote','close','W3','Loading Dock 3'),
+    mk(60*53,'admin','open','W2','Loading Dock 2'), mk(60*53+4,'admin','stop','W2','Loading Dock 2')
+  ];
+})();
+let DEMO_SYSTEM_LOGS = (() => {
+  const now = Date.now(); let id = 2000;
+  const mk = (mins, action) => ({ id:id++, username:'system', action, location:'work', created_at:new Date(now - mins*60000).toISOString() });
+  return [ mk(2,'connected'), mk(180,'disconnected'), mk(182,'connected'), mk(60*26,'connected') ];
+})();
+function demoJSON(data, status=200) {
+  return new Response(JSON.stringify(data), { status, headers:{ 'Content-Type':'application/json' } });
+}
+const _realFetch = window.fetch.bind(window);
+window.fetch = async function(url, opts={}) {
+  const u = typeof url === 'string' ? url : url.url;
+  const method = (opts.method || 'GET').toUpperCase();
+  let body = {};
+  try { body = opts.body ? JSON.parse(opts.body) : {}; } catch(e) {}
+  await new Promise(r => setTimeout(r, 160));
+
+  if (u.includes('blynk.cloud')) {
+    if (u.includes('isHardwareConnected')) return new Response('true', { status:200 });
+    return new Response('1', { status:200 });
+  }
+  if (u.includes('/functions/v1/login')) {
+    if (u.endsWith('/get-users')) return demoJSON(Object.values(DEMO_USERS).map(({password, ...u}) => u));
+    if (u.endsWith('/get-password')) { const usr = DEMO_USERS[body.username]; return demoJSON({ password: usr ? usr.password : '••••••' }); }
+    if (u.endsWith('/save-user')) {
+      if (body.action === 'create' && body.data) DEMO_USERS[body.data.username] = { password:'demo123', role:'operator', locations:'work', start_hour:null,end_hour:null,allowed_days:'0,1,2,3,4,5,6',start_minute:null,end_minute:null, ...body.data };
+      else if (body.action === 'update' && DEMO_USERS[body.username]) DEMO_USERS[body.username] = { ...DEMO_USERS[body.username], ...body.data };
+      else if (body.action === 'delete') delete DEMO_USERS[body.username];
+      return demoJSON({ ok:true });
+    }
+    if (u.endsWith('/delete-logs')) { if (Array.isArray(body.ids)) DEMO_LOGS = DEMO_LOGS.filter(l => !body.ids.includes(l.id)); return demoJSON({ ok:true }); }
+    if (u.includes('/webauthn-login-options'))  return demoJSON({ challenge:'demo', allowCredentials:[] });
+    if (u.includes('/webauthn-login-verify'))   { const usr = DEMO_USERS[body.username] || DEMO_USERS.admin; const { password, ...safe } = usr; return demoJSON({ user:safe, token:'demo-token' }); }
+    if (u.includes('/webauthn-register'))       return demoJSON({ ok:true, challenge:'demo' });
+    const usr = DEMO_USERS[body.username];
+    if (!usr || usr.password !== body.password) return demoJSON({ error:'Invalid credentials' }, 401);
+    const { password, ...safe } = usr;
+    return demoJSON({ user:safe, token:'demo-token' });
+  }
+  if (u.includes('/rest/v1/logs')) {
+    if (method === 'POST') {
+      const entry = { id: Date.now(), created_at:new Date().toISOString(), door_name:'Loading Dock', ...body };
+      if (body.username === 'system') DEMO_SYSTEM_LOGS.unshift(entry); else DEMO_LOGS.unshift(entry);
+      return demoJSON([entry]);
+    }
+    if (u.includes('username=eq.system')) return demoJSON([...DEMO_SYSTEM_LOGS].sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)));
+    return demoJSON([...DEMO_LOGS].sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)));
+  }
+  // any other demo.local call → benign generic response (keeps demo offline-safe)
+  if (u.includes('demo.local')) return demoJSON(method === 'GET' ? [] : { ok:true });
+  // real network only for fonts, etc.
+  return _realFetch(url, opts);
+};
 
 // ── THEME ──
 function toggleTheme() {
@@ -563,7 +664,7 @@ function isUserAllowed() {
 
 // ── BIOMETRIC LOGIN (WebAuthn — real server-side signature verification) ──
 const BIOMETRIC_KEY = 'doorctl_biometric';
-const FUNC_URL = 'https://YOUR_PROJECT_REF.supabase.co/functions/v1/login';
+const FUNC_URL = 'https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login';
 
 // Convert an ArrayBuffer/TypedArray from the browser into the base64url
 // string format the Edge Function (and @simplewebauthn/server) expects.
@@ -637,7 +738,7 @@ async function registerBiometric(username) {
       console.log('Registration verify failed:', verifyData.error);
     }
   } catch(e) {
-    // User cancelled — no error shown; registration will be offered again on next login
+    // მომხმარებელმა გააუქმა — არ ვაჩვენოთ შეცდომა, შემდეგ login-ზე ისევ შევთავაზოთ
     console.log('Biometric cancelled:', e);
   }
 }
@@ -716,7 +817,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (rs) remoteSchedule = JSON.parse(rs);
   const saved = loadSession();
   if (saved) { currentUser = saved; loginSuccess(); }
-  // Show the biometric button if a credential is already registered
+  // Biometric ღილაკი თუ დარეგისტრირებულია
   const bio = localStorage.getItem(BIOMETRIC_KEY);
   if (bio) {
     checkBiometricAvailable().then(available => {
@@ -737,13 +838,12 @@ function loginSuccess(offerBiometric) {
   if (currentUser.role === 'admin') document.getElementById('adminBtn').style.display = 'block';
   document.getElementById('historyBtn').style.display = 'block';
 
-  // Only offer fingerprint registration on an actual login, not on an
-  // auto session-restore refresh
+  // ანაბეჭდი შემოთავაზება მხოლოდ ნამდვილი login-ის დროს (არა auto session-restore refresh-ზე)
   if (offerBiometric) {
     checkBiometricAvailable().then(available => {
       if (available) {
         const saved = JSON.parse(localStorage.getItem(BIOMETRIC_KEY) || 'null');
-        // Only if not already registered for this user
+        // მხოლოდ თუ ჯერ არ არის დამახსოვრებული ამ user-ისთვის
         if (!saved || saved.username !== currentUser.username) {
           setTimeout(() => registerBiometric(currentUser.username), 300);
         }
@@ -766,7 +866,7 @@ async function doLogin() {
   btn.disabled = true; btn.textContent = '...';
 
   try {
-    const resp = await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login', {
+    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}` },
       body: JSON.stringify({ username: u, password: p })
@@ -797,7 +897,7 @@ function doLogout() {
   document.getElementById('loginPass').value = '';
   document.getElementById('adminBtn').style.display = 'none';
   document.getElementById('historyBtn').style.display = 'none';
-  // Show the biometric button again after logout
+  // Biometric ღილაკი logout-ის შემდეგ
   const bio = localStorage.getItem(BIOMETRIC_KEY);
   if (bio) {
     checkBiometricAvailable().then(available => {
@@ -938,7 +1038,7 @@ async function checkDoorOnline(doorId) {
       el.className = 'door-status-badge ' + (online ? 'status-online' : 'status-offline');
       el.textContent = online ? '● Online' : '● Offline';
     }
-    // Door number color
+    // ციფრის ფერი
     const numEl = document.getElementById('num-' + doorId);
     if (numEl) numEl.className = 'door-num ' + (online ? 'door-num-online' : 'door-num-offline');
     const card = document.getElementById('card-' + doorId);
@@ -975,11 +1075,11 @@ function renderDoors() {
   document.getElementById('doorsList').innerHTML = doors.map((d, i) => `
     <div class="door-card ${!allowed && !isReadOnly ? 'door-blocked' : ''}" id="card-${d.id}">
       <div class="door-top">
-        <div class="door-num" id="num-${d.id}">${String(i+1).padStart(2,'0')}</div>
         <div class="door-info">
           <div class="door-name">${d.name}</div>
           <span class="door-status-badge status-checking" id="status-${d.id}">● Checking</span>
         </div>
+        <span class="door-time">↑${Math.round(animDur(d.id)/1000)}s · ↓${Math.round(animDur(d.id)/1000)}s</span>
       </div>
       <div class="door-progress-wrap"><div class="door-progress-bar" id="prog-${d.id}"></div></div>
       ${isReadOnly ? '<div class="readonly-badge" style="display:block">READ ONLY ACCESS</div>' : ''}
@@ -1000,25 +1100,58 @@ function renderDoors() {
 
   // Check online status for each door
   doors.forEach(d => checkDoorOnline(d.id));
+  resumeAnimations();
 }
 
 // ── ANIMATION ──
-function startAnim(doorId, action) {
+// Animation state is persisted so an in-progress open/close survives a
+// page refresh (the progress bar resumes from where it left off).
+const ANIM_KEY = 'doorctl_anim';
+function saveAnimState(doorId, action, startTime) {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(ANIM_KEY) || '{}'); } catch(e) {}
+  s[doorId] = { action, startTime };
+  localStorage.setItem(ANIM_KEY, JSON.stringify(s));
+}
+function clearAnimState(doorId) {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(ANIM_KEY) || '{}'); } catch(e) {}
+  delete s[doorId];
+  localStorage.setItem(ANIM_KEY, JSON.stringify(s));
+}
+function resumeAnimations() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(ANIM_KEY) || '{}'); } catch(e) {}
+  const now = Date.now();
+  Object.keys(s).forEach(doorId => {
+    const { action, startTime } = s[doorId];
+    if (now - startTime < animDur(doorId)) startAnim(doorId, action, startTime);
+    else clearAnimState(doorId);
+  });
+}
+function startAnim(doorId, action, resumeStart) {
   stopAnim(doorId);
   const card = document.getElementById('card-'+doorId);
   const prog = document.getElementById('prog-'+doorId);
+  if (!card || !prog) return;
   const cls = action==='open'?'animating-open':'animating-close';
   card.classList.add(cls);
-  let pct = 0;
-  const interval = setInterval(() => { pct = Math.min(pct + 100/(ANIM_DURATION/100), 100); prog.style.width = pct+'%'; }, 100);
-  const timeout = setTimeout(() => stopAnimVisual(doorId), ANIM_DURATION);
+  const startTime = resumeStart || Date.now();
+  saveAnimState(doorId, action, startTime);
+  const interval = setInterval(() => {
+    const pct = Math.min((Date.now() - startTime) / animDur(doorId) * 100, 100);
+    prog.style.width = pct + '%';
+  }, 100);
+  const remaining = Math.max(animDur(doorId) - (Date.now() - startTime), 0);
+  const timeout = setTimeout(() => stopAnimVisual(doorId), remaining);
   animTimers[doorId] = { interval, timeout, cls };
 }
-// Visual-only stop — does not clear the pending doneToast timer
+// ვიზუალური გაჩერება — doneToast არ იშლება
 function stopAnimVisual(doorId) {
   if (!animTimers[doorId]) return;
   clearInterval(animTimers[doorId].interval);
   clearTimeout(animTimers[doorId].timeout);
+  clearAnimState(doorId);
   const card = document.getElementById('card-'+doorId);
   const prog = document.getElementById('prog-'+doorId);
   if (card) card.classList.remove('animating-open','animating-close');
@@ -1030,6 +1163,7 @@ function stopAnim(doorId) {
   clearInterval(animTimers[doorId].interval);
   clearTimeout(animTimers[doorId].timeout);
   clearTimeout(animTimers[doorId].doneToast);
+  clearAnimState(doorId);
   const card = document.getElementById('card-'+doorId);
   const prog = document.getElementById('prog-'+doorId);
   if (card) card.classList.remove('animating-open','animating-close');
@@ -1048,19 +1182,22 @@ async function sendCmd(doorId, action, e) {
   const rect = btn.getBoundingClientRect();
   r.style.left = (e.clientX-rect.left)+'px'; r.style.top = (e.clientY-rect.top)+'px';
   btn.appendChild(r); setTimeout(() => r.remove(), 500);
+  let reverse = false;   // true when switching direction mid-travel (self-latching yard doors)
   if (action==='stop') {
-    if (animTimers[doorId] && animTimers[doorId].cls === 'animating-open') {
+    const allowStop = MIDOPEN_CONTROL[doorId] && MIDOPEN_CONTROL[doorId].stop === true;
+    if (!allowStop && animTimers[doorId] && animTimers[doorId].cls === 'animating-open') {
       showToast("Stop isn't possible during opening", 't-err');
       return;
     }
     stopAnim(doorId);
     showToast('■ Stopped', 't-stop');
-    // Send the Stop pulse to Blynk
+    // Blynk-ზე Stop სიგნალი გავაგზავნოთ
     try {
       const token = BLYNK_TOKENS[doorId];
       if (token) {
-        await fetch(`https://blynk.cloud/external/api/update?token=${token}&V3=1`);
-        setTimeout(() => fetch(`https://blynk.cloud/external/api/update?token=${token}&V3=0`), 500);
+        const stopPin = BLYNK_PINS[doorId].stop;
+        await fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=1`);
+        setTimeout(() => fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=0`), 500);
       }
     } catch(err) {}
     try {
@@ -1070,40 +1207,54 @@ async function sendCmd(doorId, action, e) {
     return;
 
   } else if (action==='open') {
-    // Already opening — just remind the user
+    // გაღება მიმდინარეობს — შეახსენე
     if (animTimers[doorId] && animTimers[doorId].cls === 'animating-open') {
       showToast('↑ Door is Opening...', 't-open');
       return;
     }
-    // Closing in progress — stop it and open instead
+    // დაკეტვა მიმდინარეობს — შებრუნება (ჯერ STOP, მერე OPEN)
     if (animTimers[doorId] && animTimers[doorId].cls === 'animating-close') {
+      reverse = true;
       stopAnim(doorId);
     }
     startAnim(doorId, 'open');
     showToast('↑ Door is Opening...', 't-open');
-    const openDone = setTimeout(() => showToast('✓ Door Opened', 't-ok'), ANIM_DURATION);
+    const openDone = setTimeout(() => showToast('✓ Door Opened', 't-ok'), animDur(doorId));
     if (animTimers[doorId]) animTimers[doorId].doneToast = openDone;
 
   } else {
     // close
+    const allowClose = MIDOPEN_CONTROL[doorId] && MIDOPEN_CONTROL[doorId].close === true;
     if (animTimers[doorId] && animTimers[doorId].cls === 'animating-open') {
-      showToast("Close isn't possible during opening", 't-err');
-      return;
+      if (!allowClose) {
+        showToast("Close isn't possible during opening", 't-err');
+        return;
+      }
+      reverse = true;
+      stopAnim(doorId);   // self-latching yard door: cancel opening, then reverse to close
     }
-    // Already closing — just remind the user
+    // დაკეტვა უკვე მიმდინარეობს — შეახსენე
     if (animTimers[doorId] && animTimers[doorId].cls === 'animating-close') {
       showToast('↓ Door is Closing...', 't-close');
       return;
     }
     startAnim(doorId, 'close');
     showToast('↓ Door is Closing...', 't-close');
-    const closeDone = setTimeout(() => showToast('✓ Door Closed', 't-close'), ANIM_DURATION);
+    const closeDone = setTimeout(() => showToast('✓ Door Closed', 't-close'), animDur(doorId));
     if (animTimers[doorId]) animTimers[doorId].doneToast = closeDone;
   }
   try {
     const token = BLYNK_TOKENS[doorId];
     if (token) {
-      const pin = BLYNK_PINS[action];
+      const pin = BLYNK_PINS[doorId][action];
+      // Reversing a self-latching yard door: press STOP first, wait ~1s so the
+      // door fully halts, then send the new direction.
+      if (reverse && MIDOPEN_CONTROL[doorId] && MIDOPEN_CONTROL[doorId].stop === true) {
+        const stopPin = BLYNK_PINS[doorId].stop;
+        await fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=1`);
+        setTimeout(() => fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=0`), 500);
+        await new Promise(res => setTimeout(res, 1000));
+      }
       await fetch(`https://blynk.cloud/external/api/update?token=${token}&${pin}=1`);
       setTimeout(() => fetch(`https://blynk.cloud/external/api/update?token=${token}&${pin}=0`), 500);
     }
@@ -1138,7 +1289,7 @@ async function openConnModal() {
       const isConn = l.action === 'connected';
       return `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
         <div style="width:9px;height:9px;border-radius:50%;background:${isConn?'#4caf50':'#ef5350'};flex-shrink:0"></div>
-        <div style="flex:1;font-size:12px;font-family:'DM Mono',monospace">${isConn?'Connected':'Disconnected'}<br><span style="font-size:10px;color:var(--muted)">Loading Dock 1${l.location ? ' · ' + l.location : ''}</span></div>
+        <div style="flex:1;font-size:12px;font-family:'Inter',monospace">${isConn?'Connected':'Disconnected'}<br><span style="font-size:10px;color:var(--muted)">Loading Dock 1${l.location ? ' · ' + l.location : ''}</span></div>
         <div style="font-size:9px;color:var(--muted);text-align:right;line-height:1.5">${date}<br>${time}</div>
       </div>`;
     }).join('');
@@ -1159,11 +1310,11 @@ async function loadHistory() {
   list.innerHTML = '<div class="empty-state">Loading...</div>';
   selectedLogs.clear();
   updateDeleteBtn();
-  // "Select All" is admin-only
+  // Select All მხოლოდ admin-ს
   const selectBtn = document.getElementById('selectAllBtn');
   if (selectBtn) selectBtn.style.display = currentUser.role === 'admin' ? 'block' : 'none';
   try {
-    // Door actions only — exclude system connection entries
+    // მხოლოდ კარის მოქმედებები — system გამოვრიცხოთ
     const logs = await sbFetch('logs?select=*&username=neq.system&order=created_at.desc&limit=10000');
     if (!logs.length) { list.innerHTML = '<div class="empty-state">No activity yet</div>'; return; }
 
@@ -1190,29 +1341,25 @@ async function loadHistory() {
         const isRemote = l.username === 'remote';
         const isButtonStop = l.username === 'Button Stop';
         const logId = l.id;
-        const actionLabel = isRemote
-          ? `Remote · ${cap(l.action)}`
-          : isButtonStop
-            ? l.username
-            : `${l.username} · ${cap(l.action)}`;
-        const badgeIcon = isRemote ? remoteSVG : (isButtonStop ? '●' : (icons[l.action]||'·'));
+        const primary = isRemote ? 'Remote' : (isButtonStop ? 'Button Stop' : l.username);
+        const secondary = `${l.door_name} · ${cap(l.action)}`;
         html += `<div class="log-card" id="log-${logId}" onclick="${currentUser.role === 'admin' ? `toggleLogSelect('${logId}')` : ''}">
           <div class="log-checkbox" id="check-${logId}" style="${currentUser.role !== 'admin' ? 'display:none' : ''}"></div>
-          <div class="log-action-badge log-${l.action}">${badgeIcon}</div>
-          <div class="log-info">
-            <div class="log-door">${l.door_name}</div>
-            <div class="log-user">${actionLabel}</div>
-          </div>
           <div class="log-time">${date}<br>${time}</div>
+          <div class="log-info">
+            <div class="log-door">${primary}</div>
+            <div class="log-user">${secondary}</div>
+          </div>
+          <span class="log-tag log-${l.action}">${l.action}</span>
         </div>`;
       });
     });
     list.innerHTML = html;
 
-    // 10,000-row limit — purge the oldest entries first
+    // 10,000 ლიმიტი — ძველი ჩანაწერები წაიშალოს
     if (logs.length >= 10000) {
       const oldest = logs[logs.length - 1];
-      await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/delete-logs', {
+      await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/delete-logs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}`, 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
         body: JSON.stringify({ beforeDate: oldest.created_at })
@@ -1266,7 +1413,7 @@ async function deleteSelected() {
   if (!confirm(`Delete ${selectedLogs.size} selected log${selectedLogs.size>1?'s':''}?\nThis cannot be undone.`)) return;
   try {
     const ids = Array.from(selectedLogs);
-    await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/delete-logs', {
+    await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/delete-logs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}`, 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
       body: JSON.stringify({ ids })
@@ -1320,10 +1467,10 @@ async function saveRemoteSchedule() {
 }
 
 // ── REMOTE LOG ──
-// ESP32 writes connection logs directly to Supabase — no polling needed here
+// ESP32 პირდაპირ წერს Supabase-ში — App-ში polling საჭირო არ არის
 
-function startRemoteLogPolling() { /* ESP32 writes directly */ }
-function stopRemoteLogPolling()  { /* ESP32 writes directly */ }
+function startRemoteLogPolling() { /* ESP32 პირდაპირ წერს */ }
+function stopRemoteLogPolling()  { /* ESP32 პირდაპირ წერს */ }
 
 // ── ROLE POLLING ──
 // Keeps currentUser.role/schedule fresh in the background so an admin's
@@ -1361,7 +1508,7 @@ async function loadUsers() {
   const list = document.getElementById('usersList');
   list.innerHTML = '<div class="empty-state">Loading...</div>';
   try {
-    const resp = await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/get-users', {
+    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/get-users', {
       headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' }
     });
     const users = await resp.json();
@@ -1412,7 +1559,7 @@ async function togglePassword(username) {
   if (el.style.display !== 'none') { el.style.display = 'none'; return; }
   if (el.dataset.loaded) { el.style.display = 'inline'; return; }
   try {
-    const resp = await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/get-password', {
+    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/get-password', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
       body: JSON.stringify({ username })
@@ -1427,7 +1574,7 @@ async function togglePassword(username) {
 async function deleteUser(username) {
   if (!confirm(`Delete "${username}"?`)) return;
   try {
-    const resp = await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/save-user', {
+    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/save-user', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
       body: JSON.stringify({ action: 'delete', username })
@@ -1461,9 +1608,9 @@ async function openEditUser(u) {
   document.getElementById('newUsername').value = u.username;
   document.getElementById('newUsername').disabled = true;
   document.getElementById('newPassword').value = '';
-  // Fetch the password from the Edge Function
+  // პაროლი Edge Function-იდან ჩამოვიტანოთ
   try {
-    const resp = await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/get-password', {
+    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/get-password', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
       body: JSON.stringify({ username: u.username })
@@ -1523,21 +1670,21 @@ async function saveUser() {
     if (endH !== '') { data.end_hour = parseInt(endH); data.end_minute = parseInt(endM)||0; }
     if (password) data.password = password;
     if (editingUsername) {
-      const resp = await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/save-user', {
+      const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/save-user', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
         body: JSON.stringify({ action: 'update', username: editingUsername, data })
       });
       if (!resp.ok) throw new Error();
       showToast(`${username} updated ✓`,'t-ok');
-      // If editing my own account, refresh currentUser too
+      // თუ საკუთარ ანგარიშს ვარედაქტირებ — currentUser განახლდეს
       if (editingUsername === currentUser.username) {
         currentUser = { ...currentUser, ...data };
         saveSession(currentUser);
       }
     } else {
       data.username = username;
-      const resp = await fetch('https://YOUR_PROJECT_REF.supabase.co/functions/v1/login/save-user', {
+      const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/save-user', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
         body: JSON.stringify({ action: 'create', data })
