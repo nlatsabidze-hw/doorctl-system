@@ -72,9 +72,9 @@
 //   - Removed hardcoded "nodari" logging from BLYNK_WRITE(V1/V2/V3).
 //     Blynk cannot tell the firmware which PWA/app user sent the
 //     command, so it was always logged as "nodari" regardless of
-//     who actually pressed the button. The PWA now logs door
-//     actions directly to Supabase with the real logged-in
-//     username in parallel with the Blynk call. Door control
+//     who actually pressed the button. App actions are logged by
+//     the server, with the verified signed-in username, when it
+//     sends the command. Door control
 //     itself (doOpen/doClose/stopAll) is unaffected — only the
 //     inaccurate log entry was removed.
 //

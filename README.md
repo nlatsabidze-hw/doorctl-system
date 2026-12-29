@@ -24,41 +24,45 @@ Four layers, each with a single clear responsibility:
 
 ```mermaid
 flowchart LR
-    PWA["📱 PWA (Netlify)<br/>Auth UI · role checks · logging"]
-    EF["⚡ Supabase Edge Functions<br/>JWT · WebAuthn · role enforcement"]
+    PWA["📱 PWA (Netlify)<br/>Sign-in · door UI · history"]
+    EF["⚡ Supabase Edge Functions<br/>JWT · WebAuthn · roles · schedules · door commands"]
     DB["🗄️ Supabase Postgres<br/>Users · logs · RLS"]
     BLYNK["☁️ Blynk Cloud<br/>Command bridge"]
     ESP["🔌 ESP32 Firmware<br/>Relays · RF remote · STOP"]
     DOOR["🚪 Loading Dock Door"]
 
-    PWA -->|auth / admin ops| EF
+    PWA -->|every request| EF
     EF --> DB
-    PWA -->|door commands| BLYNK
+    EF -->|authorised door commands| BLYNK
     BLYNK --> ESP
     ESP --> DOOR
     ESP -->|logs| DB
 ```
 
 - **PWA (frontend)** — installable web app hosted on Netlify. Handles login, biometric auth, the door UI, activity history, and user management.
-- **Supabase Edge Functions (auth backend)** — Deno/TypeScript functions that issue and verify tokens, run the WebAuthn challenge-response flow, and enforce roles on every privileged request.
-- **Supabase Postgres + RLS** — stores users, roles, schedules, and logs. Sensitive tables are never queried directly from the browser; all privileged access goes through Edge Functions using the service-role key.
-- **ESP32 firmware** — drives the relays, listens to the physical STOP button and the 433 MHz remote, and writes connection logs directly to Supabase.
+- **Supabase Edge Functions (backend)** — Deno/TypeScript functions that issue and verify tokens, run the WebAuthn challenge-response flow, enforce roles, and carry out door commands. The app sends only "door + action"; the server decides whether it goes through.
+- **Supabase Postgres + RLS** — stores users, roles, schedules, and logs. The browser never queries the tables directly; all access goes through Edge Functions using the service-role key.
+- **ESP32 firmware** — drives the relays, listens to the physical STOP button and the 433 MHz remote, and reports connection, remote and STOP-button events to the log.
 
-Blynk Cloud is used purely as a lightweight command bridge between the app and the microcontroller.
+Blynk Cloud is used purely as a lightweight command bridge between the server and the microcontroller. The browser never talks to it, and its credentials are never part of the web app.
 
 ---
 
 ## Security
 
-Security is the core of this project, not an afterthought. The web app ships a public Supabase key by design (as intended for Supabase's publishable keys), so that key alone can never be enough to perform a privileged action.
+Security is the core of this project, not an afterthought. The web app ships a public Supabase key by design (as intended for Supabase's publishable keys), so that key alone can never be enough to operate a door or perform a privileged action.
 
-- **JWT-based authorization** — on login, the server issues a 30-day HMAC-SHA256 token signed with a secret that lives only on the server. Tokens are minted and verified with the Web Crypto API (no external JWT dependency). Every admin request must carry a valid token.
+- **Server-side door control** — every open, close and stop passes through the Edge Function. It verifies the session, then reads the user's role, location and allowed hours from the database before anything reaches a controller, and writes the activity log itself, so the name in the log is the verified one.
+
+- **JWT-based authorization** — on login, the server issues an HMAC-SHA256 token signed with a secret that lives only on the server. Tokens are minted and verified with the Web Crypto API (no external JWT dependency). Every door command and every admin request must carry a valid token.
 
 - **WebAuthn biometric login** — fingerprint / Face ID login uses a real challenge-response flow. The credential's public key is registered and stored server-side; each login verifies a signature against it (`@simplewebauthn/server`). The private key never leaves the device, so biometric login cannot be spoofed by replaying a username.
 
-- **Server-side role enforcement** — the three privileged endpoints (read password, manage users, delete logs) re-check the caller's role **directly from the database on every call**, rather than trusting the role baked into the token. A downgrade takes effect immediately, without waiting for the token to expire.
+- **Server-side role enforcement** — every endpoint that controls a door, manages users or deletes logs re-checks the caller's role **directly from the database on every call**, rather than trusting the role baked into the token. A downgrade takes effect immediately, without waiting for the token to expire.
 
-- **RLS + Edge Function pattern** — the browser never reads sensitive data directly. Row-Level Security protects the tables, and all sensitive operations are funneled through Edge Functions that hold the service-role key.
+- **Login throttling** — repeated failed password attempts are limited on the server.
+
+- **RLS + Edge Function pattern** — the browser never reads the tables directly. Row-Level Security protects the tables, and all sensitive operations are funneled through Edge Functions that hold the service-role key.
 
 - **Three-tier roles** — `admin`, `operator`, and `read_only`, applied consistently across the UI, the door controls, and the backend.
 
@@ -70,7 +74,7 @@ Security is the core of this project, not an afterthought. The web app ships a p
 - Installable PWA — works like a native app, offline-aware shell
 - Biometric login (fingerprint / Face ID) via WebAuthn
 - Role-based access: `admin` / `operator` / `read_only`
-- Per-user access schedules (allowed hours and days)
+- Per-user access schedules (allowed hours and days), enforced on the server in local time
 - Activity log with timestamps, grouped by week
 - Live ESP32 connection status and connection history
 - Physical 433 MHz remote operating in parallel with the app
@@ -107,7 +111,7 @@ doorctl-system/
 │   ├── warehouse-door-1.ino     # ESP32 firmware (Door 1)
 │   └── config.example.h         # Firmware config template
 └── pwa/
-    ├── index.html               # The full progressive web app
+    ├── index.html               # The progressive web app (demo build, mocked backend)
     └── config.example.js        # PWA config template
 ```
 
@@ -122,11 +126,12 @@ doorctl-system/
 2. Flash `warehouse-door-1.ino` to an ESP32 (Arduino IDE).
 
 **PWA**
-1. Copy `pwa/config.example.js` → `config.js` and fill in your Supabase URL/key and Blynk door tokens.
+1. Copy `pwa/config.example.js` → `config.js` and fill in your Supabase URL and publishable key.
 2. Serve the `pwa/` folder (e.g. deploy to Netlify).
 
 **Backend**
-- Create a Supabase project, add the `users` and `logs` tables with RLS, and deploy the Edge Function that handles login, WebAuthn, and the admin endpoints.
+- Create a Supabase project, add the `users` and `logs` tables with RLS, and deploy an Edge Function that handles login, WebAuthn, door commands, and the admin endpoints. The function itself is not part of this repository.
+- Store the Blynk device tokens as Edge Function secrets. They never belong in the PWA.
 
 ---
 

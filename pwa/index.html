@@ -511,13 +511,8 @@ body{
 // ── DEMO BUILD ── all backend calls are mocked locally (see below). ──
 const SUPABASE_URL = 'https://demo.local';
 const SUPABASE_KEY = 'demo-public-key';
-const BLYNK_TOKENS = { 'W1':'DEMO','W2':'DEMO','W3':'DEMO','W4':'DEMO' };
-const BLYNK_PINS = {
-  'W1': { open:'V1', close:'V2', stop:'V3' },
-  'W2': { open:'V1', close:'V2', stop:'V3' },
-  'W3': { open:'V1', close:'V2', stop:'V3' },
-  'W4': { open:'V1', close:'V2', stop:'V3' }
-};
+// The app only sends "door + action". Command-bridge credentials live on the
+// server, which checks the user before anything reaches a controller.
 // Demo: every door is treated as self-latching so all pill controls are live.
 const MIDOPEN_CONTROL = {
   'W1': { stop: true, close: true },
@@ -537,7 +532,7 @@ let currentUser = null, currentLoc = 'work', editingUsername = null, animTimers 
 let remoteSchedule = { startH:8, startM:0, endH:18, endM:0, days:'1,2,3,4,5' };
 
 // ═══════════════════════════════════════════════════════════════
-//  DEMO MODE — fully local mock backend. Every Supabase / Blynk
+//  DEMO MODE — fully local mock backend. Every backend
 //  call is intercepted and answered with fake data. Nothing real is
 //  contacted, no secrets exist, each visitor is isolated to their own
 //  browser, and door buttons animate but control nothing.
@@ -576,13 +571,20 @@ window.fetch = async function(url, opts={}) {
   try { body = opts.body ? JSON.parse(opts.body) : {}; } catch(e) {}
   await new Promise(r => setTimeout(r, 160));
 
-  if (u.includes('blynk.cloud')) {
-    if (u.includes('isHardwareConnected')) return new Response('true', { status:200 });
-    return new Response('1', { status:200 });
-  }
   if (u.includes('/functions/v1/login')) {
     if (u.endsWith('/get-users')) return demoJSON(Object.values(DEMO_USERS).map(({password, ...u}) => u));
-    if (u.endsWith('/get-password')) { const usr = DEMO_USERS[body.username]; return demoJSON({ password: usr ? usr.password : '••••••' }); }
+    if (u.endsWith('/door-status'))     return demoJSON({ online:true });
+    if (u.endsWith('/remote-schedule')) return demoJSON({ ok:true });
+    if (u.endsWith('/door-control')) {
+      const door = LOCATIONS.work.doors.find(d => d.id === body.door_id);
+      if (!door || !currentUser || currentUser.role === 'read_only') return demoJSON({ error:'Forbidden' }, 403);
+      DEMO_LOGS.unshift({ id:Date.now(), username:currentUser.username, door_id:door.id, door_name:door.name, action:body.action, location:'work', created_at:new Date().toISOString() });
+      return demoJSON({ ok:true, logged:true });
+    }
+    if (u.endsWith('/get-logs')) {
+      if (!currentUser || (body.kind === 'connection' && currentUser.role !== 'admin')) return demoJSON({ error:'Forbidden' }, 403);
+      return demoJSON([...(body.kind === 'connection' ? DEMO_SYSTEM_LOGS : DEMO_LOGS)].sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)));
+    }
     if (u.endsWith('/save-user')) {
       if (body.action === 'create' && body.data) DEMO_USERS[body.data.username] = { password:'demo123', role:'operator', locations:'work', start_hour:null,end_hour:null,allowed_days:'0,1,2,3,4,5,6',start_minute:null,end_minute:null, ...body.data };
       else if (body.action === 'update' && DEMO_USERS[body.username]) DEMO_USERS[body.username] = { ...DEMO_USERS[body.username], ...body.data };
@@ -597,15 +599,6 @@ window.fetch = async function(url, opts={}) {
     if (!usr || usr.password !== body.password) return demoJSON({ error:'Invalid credentials' }, 401);
     const { password, ...safe } = usr;
     return demoJSON({ user:safe, token:'demo-token' });
-  }
-  if (u.includes('/rest/v1/logs')) {
-    if (method === 'POST') {
-      const entry = { id: Date.now(), created_at:new Date().toISOString(), door_name:'Loading Dock', ...body };
-      if (body.username === 'system') DEMO_SYSTEM_LOGS.unshift(entry); else DEMO_LOGS.unshift(entry);
-      return demoJSON([entry]);
-    }
-    if (u.includes('username=eq.system')) return demoJSON([...DEMO_SYSTEM_LOGS].sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)));
-    return demoJSON([...DEMO_LOGS].sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)));
   }
   // any other demo.local call → benign generic response (keeps demo offline-safe)
   if (u.includes('demo.local')) return demoJSON(method === 'GET' ? [] : { ok:true });
@@ -649,7 +642,9 @@ function isTimeAllowed(startH, startM, endH, endM, allowedDays) {
   if (!days.includes(day)) return false;
   const nowMins = now.getHours() * 60 + now.getMinutes();
   const startMins = (parseInt(startH)||0) * 60 + (parseInt(startM)||0);
-  const endMins = (parseInt(endH)||23) * 60 + (parseInt(endM)||59);
+  // Exact end time, same rule as the server: 18:00 means the last allowed
+  // minute is 17:59. An end of 00:00 means "until the end of the day".
+  const endMins = ((endH ?? 23) * 60 + (endM ?? 59)) || 23 * 60 + 59;
   return nowMins >= startMins && nowMins < endMins;
 }
 
@@ -664,7 +659,24 @@ function isUserAllowed() {
 
 // ── BIOMETRIC LOGIN (WebAuthn — real server-side signature verification) ──
 const BIOMETRIC_KEY = 'doorctl_biometric';
-const FUNC_URL = 'https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login';
+const FUNC_URL = `${SUPABASE_URL}/functions/v1/login`;
+
+// Calls our Edge Function as the signed-in user. A missing or expired token
+// sends the user back to the login screen.
+async function apiCall(path, body) {
+  const resp = await fetch(`${FUNC_URL}/${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}`, 'X-Doorctl-Token': localStorage.getItem('doorctl_token') || '' },
+    body: JSON.stringify(body)
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (resp.status === 401 && currentUser) {
+    doLogout();
+    showToast('Session expired — sign in again', 't-err');
+  }
+  if (!resp.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
 
 // Convert an ArrayBuffer/TypedArray from the browser into the base64url
 // string format the Edge Function (and @simplewebauthn/server) expects.
@@ -695,7 +707,7 @@ async function registerBiometric(username) {
     // Step 1: ask the server for a one-time registration challenge
     const optResp = await fetch(`${FUNC_URL}/webauthn-register-options`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}`, 'X-Doorctl-Token': localStorage.getItem('doorctl_token') || '' },
       body: JSON.stringify({ username })
     });
     const options = await optResp.json();
@@ -726,7 +738,7 @@ async function registerBiometric(username) {
 
     const verifyResp = await fetch(`${FUNC_URL}/webauthn-register-verify`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}`, 'X-Doorctl-Token': localStorage.getItem('doorctl_token') || '' },
       body: JSON.stringify({ username, response: attestationResponse })
     });
     const verifyData = await verifyResp.json();
@@ -866,14 +878,14 @@ async function doLogin() {
   btn.disabled = true; btn.textContent = '...';
 
   try {
-    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login', {
+    const resp = await fetch(`${FUNC_URL}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}` },
       body: JSON.stringify({ username: u, password: p })
     });
     const data = await resp.json();
     if (!resp.ok || data.error) {
-      document.getElementById('loginErr').textContent = 'Invalid username or password';
+      document.getElementById('loginErr').textContent = resp.status === 429 ? 'Too many attempts — try again later' : 'Invalid username or password';
       setTimeout(() => document.getElementById('loginErr').textContent = '', 2500);
     } else {
       currentUser = data.user;
@@ -924,15 +936,11 @@ function goHome() { if (currentUser) showScreen('doors'); }
   logo.addEventListener('click', () => { if (!('ontouchstart' in window)) goHome(); });
 })();
 
-// ── SUPABASE ──
-async function sbFetch(path, opts = {}) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-    ...opts,
-    headers: { 'apikey':SUPABASE_KEY, 'Authorization':`Bearer ${SUPABASE_KEY}`, 'Content-Type':'application/json', 'Prefer':'return=representation', ...(opts.headers||{}) }
-  });
-  if (!res.ok) throw new Error(await res.text());
-  const text = await res.text();
-  return text ? JSON.parse(text) : [];
+// ── SAFE TEXT ──
+// Everything that comes from the database goes through esc() before it is
+// placed into HTML, so stored text can never run as code.
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
 }
 
 // ── INIT ──
@@ -1025,14 +1033,11 @@ function switchLoc(loc) {
 // ── ONLINE STATUS ──
 const doorStatus = {};
 async function checkDoorOnline(doorId) {
-  const token = BLYNK_TOKENS[doorId];
-  if (!token) return;
-
   try {
     const el = document.getElementById('status-' + doorId);
     if (el) { el.className = 'door-status-badge status-checking'; el.textContent = '● Checking'; }
-    const res = await fetch(`https://blynk.cloud/external/api/isHardwareConnected?token=${token}`);
-    const online = await res.json();
+    const { online } = await apiCall('door-status', { door_id: doorId });
+    if (!currentUser) return;
     doorStatus[doorId] = online;
     if (el) {
       el.className = 'door-status-badge ' + (online ? 'status-online' : 'status-offline');
@@ -1191,19 +1196,12 @@ async function sendCmd(doorId, action, e) {
     }
     stopAnim(doorId);
     showToast('■ Stopped', 't-stop');
-    // Blynk-ზე Stop სიგნალი გავაგზავნოთ
+    // The server presses STOP and writes the activity log
     try {
-      const token = BLYNK_TOKENS[doorId];
-      if (token) {
-        const stopPin = BLYNK_PINS[doorId].stop;
-        await fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=1`);
-        setTimeout(() => fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=0`), 500);
-      }
-    } catch(err) {}
-    try {
-      const doorName = LOCATIONS[currentLoc].doors.find(d => d.id===doorId)?.name || doorId;
-      await sbFetch('logs', { method:'POST', body:JSON.stringify({ username:currentUser.username, door_id:doorId, door_name:doorName, action:'stop', location:currentLoc }) });
-    } catch(err) {}
+      await apiCall('door-control', { door_id: doorId, action: 'stop' });
+    } catch(err) {
+      if (currentUser) showToast('⚠ STOP not confirmed — use the wall button', 't-err');
+    }
     return;
 
   } else if (action==='open') {
@@ -1243,26 +1241,16 @@ async function sendCmd(doorId, action, e) {
     const closeDone = setTimeout(() => showToast('✓ Door Closed', 't-close'), animDur(doorId));
     if (animTimers[doorId]) animTimers[doorId].doneToast = closeDone;
   }
+  // The server checks access, presses the button (STOP first when reversing a
+  // yard door) and writes the activity log.
+  const myAnim = animTimers[doorId];
   try {
-    const token = BLYNK_TOKENS[doorId];
-    if (token) {
-      const pin = BLYNK_PINS[doorId][action];
-      // Reversing a self-latching yard door: press STOP first, wait ~1s so the
-      // door fully halts, then send the new direction.
-      if (reverse && MIDOPEN_CONTROL[doorId] && MIDOPEN_CONTROL[doorId].stop === true) {
-        const stopPin = BLYNK_PINS[doorId].stop;
-        await fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=1`);
-        setTimeout(() => fetch(`https://blynk.cloud/external/api/update?token=${token}&${stopPin}=0`), 500);
-        await new Promise(res => setTimeout(res, 1000));
-      }
-      await fetch(`https://blynk.cloud/external/api/update?token=${token}&${pin}=1`);
-      setTimeout(() => fetch(`https://blynk.cloud/external/api/update?token=${token}&${pin}=0`), 500);
-    }
-  } catch(err) {}
-  try {
-    const doorName = LOCATIONS[currentLoc].doors.find(d => d.id===doorId)?.name || doorId;
-    await sbFetch('logs', { method:'POST', body:JSON.stringify({ username:currentUser.username, door_id:doorId, door_name:doorName, action, location:currentLoc }) });
-  } catch(err) {}
+    await apiCall('door-control', { door_id: doorId, action, reverse });
+  } catch(err) {
+    // Cancel only our own animation, not one started by a newer press
+    if (myAnim && animTimers[doorId] === myAnim) stopAnim(doorId);
+    if (currentUser) showToast('⚠ Command not confirmed — check the door', 't-err');
+  }
 }
 
 // ── ESP32 STATUS ──
@@ -1280,7 +1268,7 @@ async function openConnModal() {
   if (sub) sub.style.display = 'none';
   list.innerHTML = '<div class="empty-state">Loading...</div>';
   try {
-    const logs = await sbFetch('logs?select=*&username=eq.system&order=created_at.desc&limit=200');
+    const logs = await apiCall('get-logs', { kind: 'connection' });
     if (!logs.length) { list.innerHTML = '<div class="empty-state">No connection history yet</div>'; return; }
     list.innerHTML = logs.map(l => {
       const d    = new Date(l.created_at);
@@ -1289,7 +1277,7 @@ async function openConnModal() {
       const isConn = l.action === 'connected';
       return `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
         <div style="width:9px;height:9px;border-radius:50%;background:${isConn?'#4caf50':'#ef5350'};flex-shrink:0"></div>
-        <div style="flex:1;font-size:12px;font-family:'Inter',monospace">${isConn?'Connected':'Disconnected'}<br><span style="font-size:10px;color:var(--muted)">Loading Dock 1${l.location ? ' · ' + l.location : ''}</span></div>
+        <div style="flex:1;font-size:12px;font-family:'Inter',monospace">${isConn?'Connected':'Disconnected'}<br><span style="font-size:10px;color:var(--muted)">Loading Dock 1${l.location ? ' · ' + esc(l.location) : ''}</span></div>
         <div style="font-size:9px;color:var(--muted);text-align:right;line-height:1.5">${date}<br>${time}</div>
       </div>`;
     }).join('');
@@ -1315,7 +1303,7 @@ async function loadHistory() {
   if (selectBtn) selectBtn.style.display = currentUser.role === 'admin' ? 'block' : 'none';
   try {
     // მხოლოდ კარის მოქმედებები — system გამოვრიცხოთ
-    const logs = await sbFetch('logs?select=*&username=neq.system&order=created_at.desc&limit=10000');
+    const logs = await apiCall('get-logs', { kind: 'activity' });
     if (!logs.length) { list.innerHTML = '<div class="empty-state">No activity yet</div>'; return; }
 
     const icons = { open:'↑', close:'↓', stop:'■' };
@@ -1340,17 +1328,17 @@ async function loadHistory() {
         const time = d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
         const isRemote = l.username === 'remote';
         const isButtonStop = l.username === 'Button Stop';
-        const logId = l.id;
+        const logId = esc(l.id);
         const primary = isRemote ? 'Remote' : (isButtonStop ? 'Button Stop' : l.username);
         const secondary = `${l.door_name} · ${cap(l.action)}`;
         html += `<div class="log-card" id="log-${logId}" onclick="${currentUser.role === 'admin' ? `toggleLogSelect('${logId}')` : ''}">
           <div class="log-checkbox" id="check-${logId}" style="${currentUser.role !== 'admin' ? 'display:none' : ''}"></div>
           <div class="log-time">${date}<br>${time}</div>
           <div class="log-info">
-            <div class="log-door">${primary}</div>
-            <div class="log-user">${secondary}</div>
+            <div class="log-door">${esc(primary)}</div>
+            <div class="log-user">${esc(secondary)}</div>
           </div>
-          <span class="log-tag log-${l.action}">${l.action}</span>
+          <span class="log-tag log-${esc(l.action)}">${esc(l.action)}</span>
         </div>`;
       });
     });
@@ -1359,7 +1347,7 @@ async function loadHistory() {
     // 10,000 ლიმიტი — ძველი ჩანაწერები წაიშალოს
     if (logs.length >= 10000) {
       const oldest = logs[logs.length - 1];
-      await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/delete-logs', {
+      await fetch(`${FUNC_URL}/delete-logs`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}`, 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
         body: JSON.stringify({ beforeDate: oldest.created_at })
@@ -1413,7 +1401,7 @@ async function deleteSelected() {
   if (!confirm(`Delete ${selectedLogs.size} selected log${selectedLogs.size>1?'s':''}?\nThis cannot be undone.`)) return;
   try {
     const ids = Array.from(selectedLogs);
-    await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/delete-logs', {
+    await fetch(`${FUNC_URL}/delete-logs`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${SUPABASE_KEY}`, 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
       body: JSON.stringify({ ids })
@@ -1452,18 +1440,16 @@ async function saveRemoteSchedule() {
   const startM = parseInt(document.getElementById('remoteStartM').value)||0;
   const endH = to24h(document.getElementById('remoteEndH').value, document.getElementById('remoteEndAmpm').value);
   const endM = parseInt(document.getElementById('remoteEndM').value)||0;
-  remoteSchedule = { startH, startM, endH, endM, days: getSelectedDays('remoteDays') };
-  localStorage.setItem('doorctl_remote_schedule', JSON.stringify(remoteSchedule));
-  // V7=Start Hour, V8=Start Min, V9=End Hour, V10=End Min, V11=Days
+  const next = { startH, startM, endH, endM, days: getSelectedDays('remoteDays') };
+  if (!next.days) { showToast('Select at least one day', 't-err'); return; }
   try {
-    const token = BLYNK_TOKENS['W1'];
-    await fetch(`https://blynk.cloud/external/api/update?token=${token}&V7=${startH}`);
-    await fetch(`https://blynk.cloud/external/api/update?token=${token}&V8=${startM}`);
-    await fetch(`https://blynk.cloud/external/api/update?token=${token}&V9=${endH}`);
-    await fetch(`https://blynk.cloud/external/api/update?token=${token}&V10=${endM}`);
-    await fetch(`https://blynk.cloud/external/api/update?token=${token}&V11=${encodeURIComponent(remoteSchedule.days)}`);
-  } catch(e) {}
-  showToast('Schedule saved ✓', 't-ok');
+    await apiCall('remote-schedule', next);   // server forwards it to the controller
+    remoteSchedule = next;
+    localStorage.setItem('doorctl_remote_schedule', JSON.stringify(remoteSchedule));
+    showToast('Schedule saved ✓', 't-ok');
+  } catch(e) {
+    if (currentUser) showToast('Schedule not saved — try again', 't-err');
+  }
 }
 
 // ── REMOTE LOG ──
@@ -1482,7 +1468,7 @@ function startRolePolling() {
     if (!currentUser) return;
     try {
       const resp = await fetch(`${FUNC_URL}/get-users`, {
-        headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' }
+        headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') || '' }
       });
       const users = await resp.json();
       const me = Array.isArray(users) ? users.find(u => u.username === currentUser.username) : null;
@@ -1508,8 +1494,8 @@ async function loadUsers() {
   const list = document.getElementById('usersList');
   list.innerHTML = '<div class="empty-state">Loading...</div>';
   try {
-    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/get-users', {
-      headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json' }
+    const resp = await fetch(`${FUNC_URL}/get-users`, {
+      headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') || '' }
     });
     const users = await resp.json();
     const roleClass = { admin:'role-admin', operator:'role-operator', user:'role-operator', read_only:'role-readonly' };
@@ -1531,19 +1517,17 @@ async function loadUsers() {
         html += `<div class="user-card">
           <div class="user-card-info">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-              <div class="user-card-name">${u.username}</div>
-              <span class="user-card-role ${roleClass[u.role]||'role-operator'}">${u.role}</span>
+              <div class="user-card-name">${esc(u.username)}</div>
+              <span class="user-card-role ${roleClass[u.role]||'role-operator'}">${esc(u.role)}</span>
             </div>
             <div class="user-card-meta" style="display:flex;align-items:center;gap:6px">
-              <span>${u.locations||'no access'}</span>
-              <span id="pass-${u.username}" style="display:none;color:var(--accent-work);font-size:10px">· ${u.password}</span>
+              <span>${esc(u.locations||'no access')}</span>
             </div>
             <div style="font-size:9px;color:var(--muted);margin-top:2px">⏰ ${timeInfo}</div>
           </div>
           <div class="user-actions">
-            <button class="user-edit-btn" onclick="togglePassword('${u.username}')" title="Show password">👁</button>
-            <button class="user-edit-btn" onclick='openEditUser(${JSON.stringify(u)})'>✏️</button>
-            ${u.username!==currentUser.username?`<button class="user-del-btn" onclick="deleteUser('${u.username}')">✕</button>`:''}
+            <button class="user-edit-btn" onclick='openEditUser(${esc(JSON.stringify(u))})'>✏️</button>
+            ${u.username!==currentUser.username?`<button class="user-del-btn" onclick="deleteUser(${esc(JSON.stringify(u.username))})">✕</button>`:''}
           </div>
         </div>`;
       });
@@ -1553,28 +1537,10 @@ async function loadUsers() {
   } catch(e) { list.innerHTML = '<div class="empty-state">Error</div>'; }
 }
 
-async function togglePassword(username) {
-  const el = document.getElementById('pass-'+username);
-  if (!el) return;
-  if (el.style.display !== 'none') { el.style.display = 'none'; return; }
-  if (el.dataset.loaded) { el.style.display = 'inline'; return; }
-  try {
-    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/get-password', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
-      body: JSON.stringify({ username })
-    });
-    const data = await resp.json();
-    el.textContent = `· ${data.password}`;
-    el.dataset.loaded = '1';
-    el.style.display = 'inline';
-  } catch(e) { showToast('Error loading password','t-err'); }
-}
-
 async function deleteUser(username) {
   if (!confirm(`Delete "${username}"?`)) return;
   try {
-    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/save-user', {
+    const resp = await fetch(`${FUNC_URL}/save-user`, {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
       body: JSON.stringify({ action: 'delete', username })
@@ -1590,6 +1556,7 @@ function openAddUser() {
   document.getElementById('newUsername').value = '';
   document.getElementById('newUsername').disabled = false;
   document.getElementById('newPassword').value = '';
+  document.getElementById('newPassword').placeholder = '';
   document.getElementById('newRole').value = 'user';
   document.getElementById('newLocations').value = 'work,home';
   document.getElementById('newStartH').value = '08';
@@ -1608,16 +1575,7 @@ async function openEditUser(u) {
   document.getElementById('newUsername').value = u.username;
   document.getElementById('newUsername').disabled = true;
   document.getElementById('newPassword').value = '';
-  // პაროლი Edge Function-იდან ჩამოვიტანოთ
-  try {
-    const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/get-password', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
-      body: JSON.stringify({ username: u.username })
-    });
-    const data = await resp.json();
-    document.getElementById('newPassword').value = data.password || '';
-  } catch(e) {}
+  document.getElementById('newPassword').placeholder = 'Leave blank to keep current';
   document.getElementById('newRole').value = u.role;
   document.getElementById('newLocations').value = u.locations || 'work';
   // Convert 24h to 12h for display
@@ -1670,7 +1628,7 @@ async function saveUser() {
     if (endH !== '') { data.end_hour = parseInt(endH); data.end_minute = parseInt(endM)||0; }
     if (password) data.password = password;
     if (editingUsername) {
-      const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/save-user', {
+      const resp = await fetch(`${FUNC_URL}/save-user`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
         body: JSON.stringify({ action: 'update', username: editingUsername, data })
@@ -1684,7 +1642,7 @@ async function saveUser() {
       }
     } else {
       data.username = username;
-      const resp = await fetch('https://ykqgekhfsuunprsrnvws.supabase.co/functions/v1/login/save-user', {
+      const resp = await fetch(`${FUNC_URL}/save-user`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'X-Doorctl-Token': localStorage.getItem('doorctl_token') },
         body: JSON.stringify({ action: 'create', data })

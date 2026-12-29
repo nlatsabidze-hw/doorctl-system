@@ -16,10 +16,5 @@
 const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
 const SUPABASE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
 
-// One Blynk auth token per door (each door is its own Blynk device/template)
-const BLYNK_TOKENS = {
-  'W1': 'YOUR_BLYNK_TOKEN_DOOR_1',
-  'W2': 'YOUR_BLYNK_TOKEN_DOOR_2',
-  'W3': 'YOUR_BLYNK_TOKEN_DOOR_3',
-  'W4': 'YOUR_BLYNK_TOKEN_DOOR_4'
-};
+// Blynk device tokens do NOT go here. They are Edge Function secrets, so the
+// browser never sees them.
