@@ -2,7 +2,7 @@
 
 A full-stack IoT system for controlling warehouse loading-dock doors remotely, from a mobile web app or a physical RF remote — with a security model designed so that **only authenticated, authorized users can operate the doors or manage the system**.
 
-Built and deployed as a working pilot on a live loading dock, with an architecture that scales to multiple doors.
+Built and deployed on a live site: three doors run on it today — a loading-dock door and two yard gates — across two controllers.
 
 🔗 **Live demo (fully interactive, simulated data):** https://doorctl-demo.netlify.app
 
@@ -147,15 +147,15 @@ Full wiring diagrams, schematics, and build photos are available in the Hackster
 
 ## Roadmap
 
-- Scale from the Door 1 pilot to multiple doors (each door = its own ESP32 + firmware copy; PWA already supports up to four)
+- Fold the remaining doors onto shared controllers (the yard box already drives two gates from one ESP32; the PWA supports up to four doors)
 - Make the OTA hostname door-specific when additional doors come online
-- Bypass-detection: reconcile firmware-reported signals against app logs to flag any unverified door activity
+- Command reconciliation: reconcile firmware-reported signals against app logs so the two records have to agree
 
 ---
 
 ## Status
 
-🔧 **Pilot** — running on one loading-dock door, with an architecture designed to scale to multiple doors.
+🔧 **In production** — three doors in daily use: one loading dock and two yard gates, on two controllers.
 
 ---
 
